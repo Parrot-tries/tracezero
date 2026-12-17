@@ -2,10 +2,11 @@
 
 This file records real gaps. Nothing here is hidden to make the project look more complete.
 
-## Not verified in this environment
+## Not verified
+
+Verified on GitHub: `ci.yml` and `browser-verification.yml` both passed on commit `adaa0b3`.
 
 - **No public deployment.** `apps/web/vercel.json` and `apps/worker/Dockerfile` are prepared, but nothing was deployed to Vercel or any container host, and the Docker image was not built here.
-- **GitHub Actions workflows were not executed on GitHub.** `ci.yml` and `browser-verification.yml` are written and follow the commands verified locally, but the first real run may reveal CI-specific issues (npm install-script approvals, Playwright dependencies, demo readiness loop, etc.).
 - **PostgreSQL path is documented, not exercised.** The Prisma provider is `sqlite`; switching to `postgresql` and generating PostgreSQL migrations has not been tested. PostgreSQL-specific migration SQL does not exist in the repository.
 - **S3 evidence storage is typechecked, not live-tested.** Only the local filesystem adapter is covered by tests and manual verification.
 - **The worker Dockerfile is unverified.** Chromium `--no-sandbox` inside the container and Playwright system libraries have not been built or run here.

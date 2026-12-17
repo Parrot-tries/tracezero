@@ -15,7 +15,7 @@ Last updated: 2026-12-17. Status legend: **Done** (implemented and verified in t
 | Baselines can be created; screenshots compared; differences measured; results inspectable | Done | Baseline approval, storage copies, worker auto-compare, manual compare, MATCH verified through HTTP and UI screenshots; CHANGED verified in DB-backed tests (changed pixel count/percentage, diff image, replace semantics, inactive-baseline skip). |
 | Sample application works independently | Done | `apps/demo` production build; store pages used by demo journeys; no external APIs. |
 | Passing journeys pass; intentionally failing journeys fail for the expected reason; evidence genuine | Done | 5 PASSED + 2 FAILED (`ELEMENT_NOT_FOUND`, `ASSERTION_FAILED` with expected `$0.00` vs actual `$149.00`) via CLI and via worker/API; failures reproducible. |
-| GitHub Actions workflow exists; dependencies install; browser install works; tests run; artifacts upload; failures return failing status | Done (unverified on service) | `ci.yml` and reusable `browser-verification.yml` written. Not executed on GitHub here. CLI exits 1 on failing journeys (verified locally: 7-journey run exited 1 with 2 failing). |
+| GitHub Actions workflow exists; dependencies install; browser install works; tests run; artifacts upload; failures return failing status | Done | `ci.yml` and reusable `browser-verification.yml` both passed on GitHub on commit `adaa0b3` (CI run 49972271209, Browser verification run 49972347216). CLI exits 1 on failing journeys (verified locally: 7-journey run exited 1 with 2 failing). |
 | TypeScript checks pass | Done | `npm run typecheck` exit 0 (all workspaces). |
 | Linting passes | Done | `npm run lint` exit 0 (`eslint src --max-warnings=0`). |
 | Unit tests pass | Done | 60/60 across 8 files (includes integration + real Chromium). |
@@ -70,7 +70,7 @@ Last updated: 2026-12-17. Status legend: **Done** (implemented and verified in t
 | Visual regression with baselines | Done |
 | Sample e-commerce app | Done (`apps/demo`) |
 | Demonstration journeys (5 pass + 2 intentional failures) | Done |
-| GitHub Actions CI + reusable verification | Configured, not run on GitHub |
+| GitHub Actions CI + reusable verification | Done (passed on GitHub, commit `adaa0b3`) |
 | Security documentation | Done (`SECURITY.md`, `docs/security-model.md`) |
 | Deployment configuration | Configured, not deployed (`vercel.json`, `Dockerfile`, `docs/deployment.md`) |
 | Professional README with real screenshots | Done (`docs/screenshots/*.png` captured from running app) |
@@ -99,7 +99,6 @@ None at hand-off. Earlier failures encountered during development are listed wit
 
 ## Next priority
 
-1. Publish to GitHub and run the CI and browser-verification workflows on real runners.
-2. Verify worker Docker image build and Chromium launch with `TRACEZERO_NO_SANDBOX=true`.
-3. Verify PostgreSQL migration path and S3 storage against real services; then deploy the dashboard to Vercel and the worker to a container host.
-4. Optional hardening items listed in `KNOWN_ISSUES.md`.
+1. Verify worker Docker image build and Chromium launch with `TRACEZERO_NO_SANDBOX=true`.
+2. Verify PostgreSQL migration path and S3 storage against real services; then deploy the dashboard to Vercel and the worker to a container host.
+3. Optional hardening items listed in `KNOWN_ISSUES.md`.

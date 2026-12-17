@@ -125,4 +125,4 @@ The Dockerfile has **not been built** in this workspace (no Docker daemon was us
 | Worker container | Dockerfile prepared; not built or run in this workspace. |
 | PostgreSQL | Documented; provider switch and migrations not exercised. |
 | S3 evidence storage | Adapter implemented and typechecked; not tested against a live bucket. |
-| GitHub Actions | Workflows written; not executed on GitHub from this workspace. |
+| GitHub Actions | Passed on GitHub: CI and Browser verification, commit `adaa0b3`. |

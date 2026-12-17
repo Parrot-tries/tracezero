@@ -6,7 +6,7 @@ TRACEZERO is an evidence-first browser journey verification platform. You define
 
 A passing unit test does not prove that an application works for its users. TRACEZERO checks the things users actually hit: broken navigation, failed clicks and form fills, missing elements, wrong page state, failed assertions, console errors, failed network requests, unexpected visual changes and broken checkout flows.
 
-> **Project status:** this repository contains a working local product: web dashboard, API, worker, execution engine, demo store, tests, CLI verifier and documentation. It has **not** been deployed to Vercel or any public host, and the GitHub Actions workflows have not been executed on GitHub yet (see [Deployment](#deployment) and [Known limitations](#known-limitations)).
+> **Project status:** this repository contains a working local product: web dashboard, API, worker, execution engine, demo store, tests, CLI verifier and documentation. The CI and browser verification workflows pass on GitHub (see [GitHub Actions](#github-actions)). It has **not** been deployed to Vercel or any public host; deployment configuration is prepared but not verified on the real services (see [Deployment](#deployment) and [Known limitations](#known-limitations)).
 
 ![TRACEZERO landing page](docs/screenshots/01-landing.png)
 
@@ -118,7 +118,7 @@ Next.js 15.5 (App Router) · React 19 · TypeScript 5.9 (strict) · Tailwind CSS
 ## Prerequisites
 
 - Node.js 20 or newer (tested with Node 26 locally; CI uses Node 22)
-- npm 11 (the repository uses npm workspaces; `package.json` lists approved install scripts for Prisma and esbuild under `allowScripts`)
+- npm 10 or newer (the repository uses npm workspaces; `package.json` lists approved install scripts for Prisma and esbuild under `allowScripts` for npm 11)
 - No cloud accounts, paid APIs or AI services are required for local mode
 
 ## Quick start (local mode, no cloud credentials)
@@ -308,7 +308,7 @@ npm run build        # production builds of demo store and web dashboard
 - `packages/execution-engine/src/engine.test.ts` — **real Chromium** against a local fixture: passing form flow with evidence/console/network capture, assertion failure, missing element, origin block before navigation, cancellation, global timeout.
 - `apps/web/src/server/server.test.ts` — database-backed ownership isolation (404 cross-user), execution history filters, report building/escaping, baseline matching, changed baseline detection, replace semantics, skipping steps without a baseline.
 
-### Latest verification results (this workspace)
+### Latest verification results
 
 | Check | Result |
 | --- | --- |
@@ -319,7 +319,7 @@ npm run build        # production builds of demo store and web dashboard
 | `npm test` | Passed — 60 tests in 8 files (unit, integration, real Chromium) |
 | HTTP smoke test against production web server + worker + demo store | 79/79 checks passed (auth, projects, validation, execution, reports, evidence, failure, baselines, compare, cancel, cross-user 404s, malformed payloads, pages) |
 | Standalone CLI (`npm run verify`) on 7 example journeys | 5 passed, 2 failed for the intended reasons |
-| GitHub Actions workflows | Written; **not executed on GitHub** in this environment |
+| GitHub Actions workflows | Passed on GitHub on commit `adaa0b3`: [CI](https://github.com/Parrot-tries/tracezero/actions/runs/49972271209) and [Browser verification](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216) |
 | Deployment (Vercel / container host) | Configuration prepared; **not deployed** |
 
 ## GitHub Actions
@@ -347,7 +347,7 @@ jobs:
 - **Choosing journeys:** `journeys` is a comma-separated list of journey files. The default is the five passing demo journeys. Including `examples/journeys/expected-fail-*.json` makes the job fail on purpose and shows the failing step and screenshot in the artifacts.
 - **Artifacts:** `verify-artifacts/summary.json`, JSON and printable HTML reports under `reports/`, PNG screenshots under `evidence/`, plus `demo-server.log`. Downloaded as the `tracezero-verification-artifacts` artifact (retained 14 days).
 - **Interpreting failures:** open `summary.json` for status, error summary, passed/failed/skipped step counts and report paths; open the HTML report for the failed step, expected vs actual values, events and evidence links; the job fails when any selected journey does not pass.
-- **Enabling:** workflows run automatically once the repository is pushed to GitHub (CI on push/PR; browser verification is manual or reusable). No secrets are required.
+- **Enabling:** CI runs automatically on pushes to `main` and pull requests; browser verification is manual or reusable. No secrets are required. Both workflows passed on GitHub on commit `adaa0b3`.
 
 ## Deployment
 
@@ -378,7 +378,6 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 
 - SQLite is the active Prisma provider; PostgreSQL support is documented but the provider switch and its migrations have not been exercised here.
 - No public deployment; Vercel and container configurations are prepared but unverified on the real services.
-- GitHub Actions workflows are unverified on GitHub.
 - SQLite writes are serialised; the queue is database-backed and intended for modest concurrency. No rate limiting on auth endpoints. No password reset, email verification or profile editing.
 - Visual comparison is exact pixel comparison after optional masking; dynamic content needs masks. Only Chromium is supported.
 - Single-user ownership model; no teams, roles or sharing. Baselines have no UI to re-activate an older inactive baseline (re-approve a screenshot instead).

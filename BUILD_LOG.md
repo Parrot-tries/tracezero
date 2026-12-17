@@ -6,7 +6,8 @@ Running record of what was built, what was run, what failed and how it was fixed
 
 - The local product works end to end: Next.js dashboard/API, real Playwright worker, SQLite database, demo store, reports, visual baselines/comparisons, CLI verifier, tests, workflows, deployment config and documentation.
 - Verification at the end of the build: `npm run typecheck` passed, `npm run lint` passed, `npm test` passed **60/60 tests in 8 files** (including real Chromium engine tests), `npm run build -w @tracezero/web` passed, `npm run build -w @tracezero/demo` passed earlier and was not changed after, HTTP smoke test passed **79/79** against the production web server + worker + demo store, and the standalone CLI ran 5 passing + 2 intentionally failing journeys with the expected outcomes.
-- Not done / not verified: no public deployment; Docker image not built; GitHub Actions not run on GitHub; PostgreSQL and S3 paths not exercised live. See `KNOWN_ISSUES.md`.
+- GitHub Actions: CI and Browser verification both ran and passed on GitHub on commit `adaa0b3` (repository: https://github.com/Parrot-tries/tracezero).
+- Not done / not verified: no public deployment; Docker image not built; PostgreSQL and S3 paths not exercised live. See `KNOWN_ISSUES.md`.
 
 ## Phases
 
@@ -55,7 +56,7 @@ Running record of what was built, what was run, what failed and how it was fixed
 - `.github/workflows/ci.yml` (install, generate, migrate, seed, typecheck, lint, Chromium install, tests, build).
 - `.github/workflows/browser-verification.yml` (workflow_dispatch + workflow_call inputs `journeys`, `base_url`, `screenshot_policy`; builds and starts demo, waits for readiness, runs CLI verifier, uploads `verify-artifacts/` and `demo-server.log` always, stops demo; fails when required journeys fail).
 - Issue templates (bug report, feature request) and PR template. No CODEOWNERS (no real maintainers known).
-- **Not executed on GitHub** in this environment.
+- Executed on GitHub after the push: CI and Browser verification both passed on commit `adaa0b3`.
 
 ### O — Deployment configuration
 - `apps/web/vercel.json` (Next framework, build command from monorepo root with `prisma generate`), `apps/worker/Dockerfile` (Node 22 slim + Chromium + `TRACEZERO_NO_SANDBOX=true`), `.dockerignore`, `docs/deployment.md` (topology, env vars, PostgreSQL switch steps, S3 config, what is not verified).
@@ -94,7 +95,7 @@ Running record of what was built, what was run, what failed and how it was fixed
 - README (product, problem, features, real screenshots, architecture, stack, prerequisites, installation, env vars, migrations, starting web/worker/demo, creating a journey, running an execution, tests with latest results, GitHub Actions, deployment, security, limitations, roadmap, docs, license).
 - `docs/architecture.md`, `docs/deployment.md`, `docs/journey-format.md`, `docs/execution-engine.md`, `docs/security-model.md`.
 - `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` (MIT), issue templates, PR template.
-- Git repository initialized with descriptive commits on `main`; pushed to a private GitHub repository (see the final report for the URL).
+- Git repository initialized with descriptive commits on `main`; pushed to the public GitHub repository https://github.com/Parrot-tries/tracezero.
 
 ## Commands reference (exact)
 
@@ -119,7 +120,7 @@ npx tsx scripts/screenshots.ts                # docs/screenshots (needs running 
 
 No code files are known to be unfinished at hand-off. Items deliberately left for follow-up:
 
-1. Push to GitHub and run `ci.yml` / `browser-verification.yml` on real GitHub runners; fix any CI-specific issues (install-script approvals, demo readiness loop, artifact paths).
+1. ~~Push to GitHub and run `ci.yml` / `browser-verification.yml` on real GitHub runners.~~ Done: both workflows passed on GitHub on commit `adaa0b3`.
 2. Build `apps/worker/Dockerfile` on a container host and confirm Chromium launch with `TRACEZERO_NO_SANDBOX=true`.
 3. Exercise PostgreSQL: switch the Prisma provider, generate PostgreSQL migrations, run migrations/seed/smoke against it.
 4. Exercise the S3 adapter live (put/get/delete via web + worker).
