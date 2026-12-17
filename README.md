@@ -22,7 +22,11 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 
 ![Fieldwork Supply demo store product page for the Signal Mechanical Keyboard](docs/screenshots/03-demo-store.jpg)
 
-**Landing page:** <https://parrot-tries.github.io/tracezero/> — a static page in `site/`, published with GitHub Pages by `.github/workflows/pages.yml`.
+### Live site
+
+**Landing page (live):** <https://parrot-tries.github.io/tracezero/> — the static page in `site/`, published with GitHub Pages by `.github/workflows/pages.yml`.
+
+**Landing page (source):** `site/index.html` and `site/assets/`.
 
 ---
 

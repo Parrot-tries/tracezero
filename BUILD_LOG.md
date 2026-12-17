@@ -7,6 +7,8 @@ Running record of what was built, what was run, what failed and how it was fixed
 - The local product works end to end: Next.js dashboard/API, real Playwright worker, SQLite database, demo store, reports, visual baselines/comparisons, CLI verifier, tests, workflows, deployment config and documentation.
 - Verification at the end of the build: `npm run typecheck` passed, `npm run lint` passed, `npm test` passed **60/60 tests in 8 files** (including real Chromium engine tests), `npm run build -w @tracezero/web` passed, `npm run build -w @tracezero/demo` passed earlier and was not changed after, HTTP smoke test passed **79/79** against the production web server + worker + demo store, and the standalone CLI ran 5 passing + 2 intentionally failing journeys with the expected outcomes.
 - GitHub Actions: CI and Browser verification both ran and passed on GitHub on commit `adaa0b3` (repository: https://github.com/Parrot-tries/tracezero).
+
+**Live site (GitHub Pages):** <https://parrot-tries.github.io/tracezero/> — the static landing page in `site/`, deployed automatically by `.github/workflows/pages.yml` on pushes that touch `site/**` or `pages.yml`. It is live now and was verified locally (all images load, no broken anchors, no overflow, no console errors).
 - Not done / not verified: no public deployment; Docker image not built; PostgreSQL and S3 paths not exercised live. See `KNOWN_ISSUES.md`.
 
 ## Phases
