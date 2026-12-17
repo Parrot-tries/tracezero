@@ -32,9 +32,6 @@ tmp/
 # Local agent/tooling metadata
 .freebuff/
 
-# Local agent/tooling metadata
-.freebuff/
-
 # OS
 .DS_Store
 Thumbs.db

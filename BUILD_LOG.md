@@ -94,7 +94,7 @@ Running record of what was built, what was run, what failed and how it was fixed
 - README (product, problem, features, real screenshots, architecture, stack, prerequisites, installation, env vars, migrations, starting web/worker/demo, creating a journey, running an execution, tests with latest results, GitHub Actions, deployment, security, limitations, roadmap, docs, license).
 - `docs/architecture.md`, `docs/deployment.md`, `docs/journey-format.md`, `docs/execution-engine.md`, `docs/security-model.md`.
 - `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` (MIT), issue templates, PR template.
-- Git repository initialized with descriptive commits on `master`; nothing pushed (no remote configured).
+- Git repository initialized with descriptive commits on `main`; pushed to a private GitHub repository (see the final report for the URL).
 
 ## Commands reference (exact)
 

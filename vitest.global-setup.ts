@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(__dirname);
@@ -20,6 +20,8 @@ export default function setup(): void {
     if (existsSync(file)) rmSync(file, { force: true });
   }
   rmSync(TEST_EVIDENCE_DIR, { recursive: true, force: true });
+  // A fresh clone has no var/ directory yet; SQLite cannot create it itself.
+  mkdirSync(resolve(ROOT, 'var'), { recursive: true });
 
   const prismaCli = resolve(ROOT, 'node_modules/prisma/build/index.js');
   execFileSync(process.execPath, [prismaCli, 'db', 'push', '--force-reset', '--skip-generate'], {

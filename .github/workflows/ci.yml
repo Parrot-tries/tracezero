@@ -44,7 +44,7 @@ jobs:
         run: npx prisma generate
 
       - name: Apply database migrations
-        run: npx prisma migrate deploy
+        run: npm run db:deploy
 
       - name: Seed demo data
         run: npm run db:seed
