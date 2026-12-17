@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Complete checkout",
+  "description": "A signed-in shopper adds a product, checks out with a saved address, accepts the terms and sees an order confirmation.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/login", "label": "Open login" },
+    { "id": "step-2", "action": "fill", "selector": "[data-testid='login-email']", "value": "demo@store.test" },
+    { "id": "step-3", "action": "fill", "selector": "[data-testid='login-password']", "value": "demo1234" },
+    { "id": "step-4", "action": "click", "selector": "[data-testid='login-submit']" },
+    { "id": "step-5", "action": "assertText", "selector": "[data-testid='nav-account']", "expectedText": "Demo Shopper" },
+    { "id": "step-6", "action": "navigate", "url": "/products/signal-keyboard" },
+    { "id": "step-7", "action": "click", "selector": "[data-testid='add-to-cart']" },
+    { "id": "step-8", "action": "click", "selector": "[data-testid='nav-cart']" },
+    { "id": "step-9", "action": "assertText", "selector": "[data-testid='cart-total']", "expectedText": "$149.00" },
+    { "id": "step-10", "action": "click", "selector": "[data-testid='checkout-link']" },
+    { "id": "step-11", "action": "assertUrl", "expectedUrl": "/checkout" },
+    { "id": "step-12", "action": "fill", "selector": "[data-testid='checkout-fullname']", "value": "Demo Shopper" },
+    { "id": "step-13", "action": "fill", "selector": "[data-testid='checkout-address']", "value": "42 Evidence Lane" },
+    { "id": "step-14", "action": "fill", "selector": "[data-testid='checkout-city']", "value": "Bengaluru" },
+    { "id": "step-15", "action": "select", "selector": "[data-testid='checkout-country']", "value": "IN" },
+    { "id": "step-16", "action": "fill", "selector": "[data-testid='checkout-postal']", "value": "560001" },
+    { "id": "step-17", "action": "check", "selector": "[data-testid='checkout-terms']" },
+    { "id": "step-18", "action": "assertEnabled", "selector": "[data-testid='place-order']" },
+    { "id": "step-19", "action": "click", "selector": "[data-testid='place-order']" },
+    { "id": "step-20", "action": "assertUrl", "expectedUrl": "/orders/TZ-1001" },
+    { "id": "step-21", "action": "assertVisible", "selector": "[data-testid='order-confirmation']" },
+    { "id": "step-22", "action": "assertText", "selector": "[data-testid='order-number']", "expectedText": "TZ-1001" },
+    { "id": "step-23", "action": "assertText", "selector": "[data-testid='order-total']", "expectedText": "$149.00" },
+    { "id": "step-24", "action": "screenshot", "label": "Capture order confirmation" }
+  ]
+}

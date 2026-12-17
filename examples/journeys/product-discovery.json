@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Product discovery",
+  "description": "A visitor opens the catalog, selects a product, and sees its detail page with pricing and stock state.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/products", "label": "Open the catalog" },
+    { "id": "step-2", "action": "assertVisible", "selector": "[data-testid='product-sort']" },
+    { "id": "step-3", "action": "select", "selector": "[data-testid='product-sort']", "value": "price-asc" },
+    { "id": "step-4", "action": "assertText", "selector": "[data-testid='product-card']:first-child [data-testid='product-name']", "expectedText": "Pocket Notebook Trio" },
+    { "id": "step-5", "action": "click", "selector": "[data-testid='product-link'][data-product-slug='signal-keyboard']" },
+    { "id": "step-6", "action": "assertUrl", "expectedUrl": "/products/signal-keyboard" },
+    { "id": "step-7", "action": "assertText", "selector": "[data-testid='product-title']", "expectedText": "Signal Mechanical Keyboard" },
+    { "id": "step-8", "action": "assertText", "selector": "[data-testid='product-price']", "expectedText": "$149.00" },
+    { "id": "step-9", "action": "assertEnabled", "selector": "[data-testid='add-to-cart']" },
+    { "id": "step-10", "action": "screenshot", "label": "Capture the product detail page" }
+  ]
+}

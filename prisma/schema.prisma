@@ -1,0 +1,226 @@
+// TRACEZERO database schema.
+// Local development uses SQLite. For production, change `provider` to
+// "postgresql" and point DATABASE_URL at PostgreSQL (see docs/deployment.md).
+// JSON payloads are stored as strings so the schema stays portable between both
+// providers; helpers validate them at read time.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  projects     Project[]
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Project {
+  id          String      @id @default(cuid())
+  ownerId     String
+  name        String
+  description String      @default("")
+  baseUrl     String
+  isDemo      Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  owner       User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  journeys    Journey[]
+  executions  Execution[]
+  settings    Setting?
+
+  @@index([ownerId])
+}
+
+model Setting {
+  id            String   @id @default(cuid())
+  projectId     String   @unique
+  configuration String
+  updatedAt     DateTime @updatedAt
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Journey {
+  id                    String       @id @default(cuid())
+  projectId             String
+  name                  String
+  description           String       @default("")
+  definition            String
+  status                String       @default("DRAFT")
+  isIntentionalFailure  Boolean      @default(false)
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+  project               Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  executions            Execution[]
+  baselines             Baseline[]
+
+  @@index([projectId])
+  @@index([projectId, status])
+}
+
+model Execution {
+  id                String          @id @default(cuid())
+  journeyId         String
+  projectId         String
+  status            String          @default("QUEUED")
+  triggerType       String          @default("MANUAL")
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  duration          Int?
+  browser           String          @default("chromium")
+  browserVersion    String?
+  errorSummary      String?
+  errorCategory     String?
+  cancelRequested   Boolean         @default(false)
+  startAtStepIndex  Int?
+  config            String?
+  journeySnapshot   String?
+  createdAt       DateTime        @default(now())
+  journey         Journey         @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  project         Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  steps           ExecutionStep[]
+  evidence        Evidence[]
+  consoleEvents   ConsoleEvent[]
+  networkEvents   NetworkEvent[]
+  comparisons     VisualComparison[]
+
+  @@index([projectId, createdAt])
+  @@index([journeyId, createdAt])
+  @@index([status, createdAt])
+}
+
+model ExecutionStep {
+  id            String            @id @default(cuid())
+  executionId   String
+  stepIndex     Int
+  stepKey       String
+  actionType    String
+  status        String            @default("PENDING")
+  duration      Int?
+  target        String?
+  expected      String?
+  actual        String?
+  errorMessage  String?
+  errorCategory String?
+  note          String?
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  evidence      Evidence[]
+  execution     Execution         @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@unique([executionId, stepIndex])
+  @@index([executionId])
+}
+
+model Evidence {
+  id           String         @id @default(cuid())
+  executionId  String
+  stepId       String?
+  stepKey      String?
+  evidenceType String
+  storagePath  String
+  mimeType     String         @default("image/png")
+  metadata     String?
+  createdAt    DateTime       @default(now())
+  execution    Execution      @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  step         ExecutionStep? @relation(fields: [stepId], references: [id], onDelete: SetNull)
+
+  @@index([executionId])
+  @@index([stepId])
+}
+
+model ConsoleEvent {
+  id          String    @id @default(cuid())
+  executionId String
+  level       String
+  message     String
+  location    String?
+  createdAt   DateTime  @default(now())
+  execution   Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+}
+
+model NetworkEvent {
+  id            String    @id @default(cuid())
+  executionId   String
+  url           String
+  method        String
+  statusCode    Int?
+  failureReason String?
+  resourceType  String?
+  createdAt     DateTime  @default(now())
+  execution     Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+}
+
+model Baseline {
+  id                 String             @id @default(cuid())
+  journeyId          String
+  stepKey            String
+  label              String?
+  imagePath          String
+  imageHash          String
+  width              Int
+  height             Int
+  mimeType           String             @default("image/png")
+  active             Boolean            @default(true)
+  approvedBy         String
+  approvedByName     String
+  sourceExecutionId  String?
+  sourceEvidenceId   String?
+  createdAt          DateTime           @default(now())
+  journey            Journey            @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  comparisons        VisualComparison[]
+
+  @@index([journeyId, stepKey, active])
+}
+
+model VisualComparison {
+  id                     String   @id @default(cuid())
+  executionId            String
+  baselineId             String
+  evidenceId             String?
+  stepKey                String
+  changedPixelCount      Int
+  changedPixelPercentage Float
+  threshold              Float
+  status                 String
+  diffImagePath          String?
+  metadata               String?
+  createdAt              DateTime @default(now())
+  execution              Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  baseline               Baseline  @relation(fields: [baselineId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+  @@index([baselineId])
+}
+
+model WorkerHeartbeat {
+  id                 String   @id
+  lastSeenAt         DateTime
+  currentExecutionId String?
+  version            String?
+}

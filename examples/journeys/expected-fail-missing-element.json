@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "FAIL (expected): Missing reviews tab",
+  "description": "INTENTIONALLY FAILING DEMO. The product page has no reviews tab, so clicking it must fail with ELEMENT_NOT_FOUND.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/products/signal-keyboard", "label": "Open a product" },
+    { "id": "step-2", "action": "click", "selector": "[data-testid='reviews-tab']", "timeoutMs": 1500, "label": "Open the reviews tab (does not exist)" },
+    { "id": "step-3", "action": "assertVisible", "selector": "[data-testid='reviews-panel']" }
+  ]
+}

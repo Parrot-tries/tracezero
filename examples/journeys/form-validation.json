@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Registration form validation",
+  "description": "Submitting an empty registration form shows errors, an invalid email is rejected, and a valid registration succeeds.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/register", "label": "Open registration" },
+    { "id": "step-2", "action": "click", "selector": "[data-testid='register-submit']" },
+    { "id": "step-3", "action": "assertVisible", "selector": "[data-testid='register-error']" },
+    { "id": "step-4", "action": "assertText", "selector": "[data-testid='register-error']", "expectedText": "Name is required" },
+    { "id": "step-5", "action": "fill", "selector": "[data-testid='register-name']", "value": "Ada Lovelace" },
+    { "id": "step-6", "action": "fill", "selector": "[data-testid='register-email']", "value": "not-an-email" },
+    { "id": "step-7", "action": "fill", "selector": "[data-testid='register-password']", "value": "engine-1843" },
+    { "id": "step-8", "action": "click", "selector": "[data-testid='register-submit']" },
+    { "id": "step-9", "action": "assertVisible", "selector": "[data-testid='register-error']" },
+    { "id": "step-10", "action": "assertText", "selector": "[data-testid='register-error']", "expectedText": "Enter a valid email address" },
+    { "id": "step-11", "action": "fill", "selector": "[data-testid='register-email']", "value": "ada@example.test" },
+    { "id": "step-12", "action": "click", "selector": "[data-testid='register-submit']" },
+    { "id": "step-13", "action": "assertUrl", "expectedUrl": "/account" },
+    { "id": "step-14", "action": "assertVisible", "selector": "[data-testid='account-page']" },
+    { "id": "step-15", "action": "assertText", "selector": "[data-testid='account-greeting']", "expectedText": "Welcome, Ada Lovelace" },
+    { "id": "step-16", "action": "assertHidden", "selector": "[data-testid='register-error']" },
+    { "id": "step-17", "action": "screenshot", "label": "Capture the account page" }
+  ]
+}

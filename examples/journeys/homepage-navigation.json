@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Homepage navigation",
+  "description": "The homepage renders, navigation reaches the product listing, and the listing shows the seeded catalog.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/", "label": "Open the homepage" },
+    { "id": "step-2", "action": "assertVisible", "selector": "[data-testid='home-hero']" },
+    { "id": "step-3", "action": "assertText", "selector": "[data-testid='hero-title']", "expectedText": "Field notes for focused work" },
+    { "id": "step-4", "action": "click", "selector": "[data-testid='nav-products']" },
+    { "id": "step-5", "action": "assertUrl", "expectedUrl": "/products" },
+    { "id": "step-6", "action": "assertCount", "selector": "[data-testid='product-card']", "expectedCount": 8 },
+    { "id": "step-7", "action": "screenshot", "label": "Capture the product listing", "fullPage": false }
+  ]
+}

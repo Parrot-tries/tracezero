@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Add product to cart",
+  "description": "A visitor adds a product to the cart, sees the cart badge update, and checks the cart total.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/products/signal-keyboard", "label": "Open a product" },
+    { "id": "step-2", "action": "assertText", "selector": "[data-testid='product-title']", "expectedText": "Signal Mechanical Keyboard" },
+    { "id": "step-3", "action": "click", "selector": "[data-testid='add-to-cart']" },
+    { "id": "step-4", "action": "assertVisible", "selector": "[data-testid='cart-added-notice']" },
+    { "id": "step-5", "action": "assertText", "selector": "[data-testid='cart-count']", "expectedText": "1" },
+    { "id": "step-6", "action": "click", "selector": "[data-testid='nav-cart']" },
+    { "id": "step-7", "action": "assertUrl", "expectedUrl": "/cart" },
+    { "id": "step-8", "action": "assertCount", "selector": "[data-testid='cart-item']", "expectedCount": 1 },
+    { "id": "step-9", "action": "assertText", "selector": "[data-testid='cart-total']", "expectedText": "$149.00" },
+    { "id": "step-10", "action": "screenshot", "label": "Capture the cart with one item" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "FAIL (expected): Cart total mismatch",
+  "description": "INTENTIONALLY FAILING DEMO. Adds a $149.00 product and asserts the wrong total, so the run must fail with ASSERTION_FAILED.",
+  "steps": [
+    { "id": "step-1", "action": "navigate", "url": "/products/signal-keyboard" },
+    { "id": "step-2", "action": "click", "selector": "[data-testid='add-to-cart']" },
+    { "id": "step-3", "action": "click", "selector": "[data-testid='nav-cart']" },
+    { "id": "step-4", "action": "assertText", "selector": "[data-testid='cart-total']", "expectedText": "$0.00", "timeoutMs": 1500, "label": "Expect the wrong total" },
+    { "id": "step-5", "action": "assertVisible", "selector": "[data-testid='cart-summary']" }
+  ]
+}
