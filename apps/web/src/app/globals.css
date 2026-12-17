@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--tz-bg);
+  --color-surface: var(--tz-surface);
+  --color-elevated: var(--tz-elevated);
+  --color-fg: var(--tz-fg);
+  --color-muted: var(--tz-muted);
+  --color-line: var(--tz-border);
+  --color-success: var(--tz-success);
+  --color-failure: var(--tz-failure);
+  --color-warning: var(--tz-warning);
+  --color-accent: var(--tz-accent);
+  --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --tz-bg: #090b10;
+  --tz-surface: #10141c;
+  --tz-elevated: #151b25;
+  --tz-fg: #f3f5f8;
+  --tz-muted: #9aa4b2;
+  --tz-border: #252d39;
+  --tz-success: #35c98b;
+  --tz-failure: #f06a72;
+  --tz-warning: #e9b45c;
+  --tz-accent: #7aa2ff;
+  --tz-accent-fg: #0b1020;
+  --tz-ring: #7aa2ff;
+  --tz-grid: rgba(255, 255, 255, 0.035);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --tz-bg: #f6f7f9;
+  --tz-surface: #ffffff;
+  --tz-elevated: #f0f2f5;
+  --tz-fg: #0d1117;
+  --tz-muted: #57616f;
+  --tz-border: #d9dfe6;
+  --tz-success: #127a52;
+  --tz-failure: #c22f3c;
+  --tz-warning: #92600f;
+  --tz-accent: #2454d6;
+  --tz-accent-fg: #ffffff;
+  --tz-ring: #2454d6;
+  --tz-grid: rgba(13, 17, 23, 0.045);
+}
+
+html,
+body {
+  background: var(--tz-bg);
+  color: var(--tz-fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--tz-accent) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tz-ring);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tz-border) transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--tz-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tz-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.panel {
+  border: 1px solid var(--tz-border);
+  background: var(--tz-surface);
+  border-radius: 0.75rem;
+}
+
+.hairline {
+  border-color: var(--tz-border);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.fade-in {
+  animation: tz-fade-in 260ms ease-out both;
+}
+
+@keyframes tz-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
