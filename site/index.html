@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRACEZERO — Prove every user journey</title>
+  <meta name="description" content="TRACEZERO is an evidence-first browser journey verification platform. Real Chromium runs, screenshots, console and network events, visual regression and printable reports.">
+  <meta name="theme-color" content="#08090b">
+  <meta property="og:title" content="TRACEZERO — Prove every user journey">
+  <meta property="og:description" content="Real browser verification. Actionable evidence. Fewer broken releases.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://parrot-tries.github.io/tracezero/assets/12-passed-execution-report.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="TRACEZERO home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 4h11M8 4v8.5" stroke="#f2f4f7" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="11.5" r="1.8" fill="#34d399"/></svg>
+        </span>
+        TRACEZERO
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#problem">The gap</a></li>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="#docs">Docs</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/Parrot-tries/tracezero" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="badge"><span class="dot" aria-hidden="true"></span> Evidence-first browser verification</p>
+          <h1>PROVE EVERY USER JOURNEY.</h1>
+          <p class="lead">Real browser verification. Actionable evidence. Fewer broken releases.</p>
+          <p class="hero-copy">A passing unit test does not mean your application works for its users. TRACEZERO runs real journeys in Chromium and keeps the proof: step results, screenshots, console errors, failed requests and visual differences.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/Parrot-tries/tracezero" rel="noopener">
+              View source on GitHub
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Parrot-tries/tracezero/blob/main/README.md" rel="noopener">Read the README</a>
+          </div>
+          <dl class="meta-strip">
+            <div><dt>ENGINE</dt><dd>Playwright + Chromium</dd></div>
+            <div><dt>WORKER</dt><dd>Separate Node process</dd></div>
+            <div><dt>REPORTS</dt><dd>JSON + printable HTML</dd></div>
+          </dl>
+        </div>
+        <div class="reveal">
+          <figure class="shot" style="margin:0">
+            <div class="shot-bar">
+              <span class="shot-bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>execution · Complete checkout</span></span>
+              <span class="pill pill-success">Passed</span>
+            </div>
+            <img src="assets/12-passed-execution-report.png" width="1440" height="1000" alt="TRACEZERO execution report for a real passed Chromium run of the Complete checkout journey, with step results and report actions.">
+            <figcaption class="shot-caption">Real Chromium run of the seeded demo project. Every number comes from persisted execution records.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats" aria-label="Project facts">
+      <div class="wrap">
+        <div class="stat"><strong>60</strong><span>automated tests, including real Chromium runs</span></div>
+        <div class="stat"><strong>15</strong><span>journey actions, validated by a strict schema</span></div>
+        <div class="stat"><strong>5 + 2</strong><span>demo journeys: five pass, two fail on purpose</span></div>
+        <div class="stat"><strong>2 / 2</strong><span>GitHub Actions workflows passing</span></div>
+      </div>
+    </div>
+
+    <!-- Problem -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">The gap</p>
+          <h2>A passing unit test is not proof that the product works.</h2>
+          <p class="section-intro">Real users do not call functions. They click, type, wait and expect the page to respond. These are the failures TRACEZERO is built to expose, and to prove with evidence.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><h3>Broken navigation</h3><p>A link or redirect no longer reaches the page it promises.</p></div>
+          <div class="card reveal"><h3>Failed interactions</h3><p>A button exists, but clicking it does nothing useful.</p></div>
+          <div class="card reveal"><h3>Incorrect page states</h3><p>The page loads, but the title, total or confirmation is wrong.</p></div>
+          <div class="card reveal"><h3>Missing elements</h3><p>A selector that used to match now matches nothing.</p></div>
+          <div class="card reveal"><h3>Console errors</h3><p>Uncaught exceptions that never show up in a unit test.</p></div>
+          <div class="card reveal"><h3>Silent visual drift</h3><p>A layout change slips into production because nobody looked.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="section section-alt" id="workflow">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>From definition to reproducible evidence.</h2>
+        </div>
+        <ol class="grid grid-4" style="list-style:none;padding:0">
+          <li class="card reveal"><span class="step-num">01</span><h3>Define the journey</h3><p>Use the visual editor or a versioned JSON document. The strict schema validates every step before it can run.</p></li>
+          <li class="card reveal"><span class="step-num">02</span><h3>Queue an execution</h3><p>The API validates ownership, the journey and every destination URL, then writes a QUEUED execution record. It never launches a browser.</p></li>
+          <li class="card reveal"><span class="step-num">03</span><h3>Real Chromium run</h3><p>The worker claims the job, opens an isolated browser context, executes each step and persists results as they happen.</p></li>
+          <li class="card reveal"><span class="step-num">04</span><h3>Inspect the evidence</h3><p>Screenshots, console events, failed requests, pass/fail assertions, visual differences and a printable report.</p></li>
+        </ol>
+        <div class="flow reveal" aria-label="Execution flow">
+          <span>API validates &amp; queues</span><span class="arrow" aria-hidden="true">→</span>
+          <span>worker claims atomically</span><span class="arrow" aria-hidden="true">→</span>
+          <span>Chromium runs steps</span><span class="arrow" aria-hidden="true">→</span>
+          <span>evidence stored</span><span class="arrow" aria-hidden="true">→</span>
+          <span>report generated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Engineered for trustworthy results.</h2>
+          <p class="section-intro">No decorative dashboards around an empty backend. Every feature below is connected to the execution engine and persisted evidence.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M3 5h12M3 9h12M3 13h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <h3>Versioned journey schema</h3><p>15 supported actions, strict Zod validation, readable path-based errors and schema versioning. Unknown actions are rejected.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="3.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <h3>Isolated browser contexts</h3><p>Every run launches its own Chromium context with a chosen viewport. No shared cookies or storage between runs.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3>Real screenshot evidence</h3><p>Failure screenshots, step screenshots and final captures, stored through a local or S3-compatible storage adapter.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Honest status semantics</h3><p>PASSED, FAILED, TIMED_OUT, CANCELLED and ERROR mean different things. Impossible transitions are rejected.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M9 2.5l5.5 2v4c0 3.2-2.2 5.6-5.5 7-3.3-1.4-5.5-3.8-5.5-7v-4l5.5-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <h3>URL and DNS policy</h3><p>Only allowlisted origins run. Private, link-local and cloud metadata ranges are blocked before navigation and on every request.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 3.5v11" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3>Deterministic visual comparison</h3><p>Approved baselines, changed-pixel counts, thresholds, masking and a diff image. No AI claims, just pixel measurements.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M4.5 2.5h6l3 3v10h-9v-13Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 8.5h5M6.5 11.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <h3>Structured reports</h3><p>Every execution produces a JSON report and a printable, escaped HTML report with stable identifiers.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="5" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="4.5" r="1.8" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="13.5" r="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M5 6.3v2.2c0 1 .8 1.8 1.8 1.8h4.4c1 0 1.8-.8 1.8-1.8V6.3M9 10.3v1.4" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <h3>CI-ready runner</h3><p>A standalone CLI runs selected journey files in GitHub Actions and exits non-zero when a required journey fails.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evidence -->
+    <section class="section section-alt" id="evidence">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Evidence viewer</p>
+          <h2>When a step fails, the answer is already attached.</h2>
+          <p class="section-intro">Every failed step records its target, expected value, actual value, error category and a screenshot captured at the moment of failure. Zoom in, switch steps and download the PNG.</p>
+          <ul class="check-list">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Step number, execution id and timestamp on every screenshot</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Failure screenshot plus optional screenshots on every passed step</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Browser console events filtered by errors, warnings or all</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Failed requests and HTTP 4xx/5xx responses without request bodies or headers</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Changed pixels and masked regions for baseline comparisons</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <figure class="shot" style="margin:0">
+            <div class="shot-bar">
+              <span class="shot-bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>execution · Cart total mismatch</span></span>
+              <span class="pill pill-failure">Assertion failed</span>
+            </div>
+            <img src="assets/11-failed-execution-report.png" width="1440" height="1000" loading="lazy" alt="TRACEZERO report for an intentionally failing journey: expected $0.00 but found $149.00, with a failure screenshot and console events.">
+            <div class="fact-row">
+              <div><div class="k">expected</div><div class="v">"$0.00"</div></div>
+              <div><div class="k">actual</div><div class="v">"$149.00"</div></div>
+              <div><div class="k">category</div><div class="v">ASSERTION_FAILED</div></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section" id="screenshots">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Inside the product</p>
+          <h2>Real screens from the running application.</h2>
+          <p class="section-intro">Captured with Playwright from the local production build using real worker executions of the seeded demo project. Nothing on these screens is mocked.</p>
+        </div>
+        <div class="gallery">
+          <figure class="reveal">
+            <div class="shot"><div class="shot-bar"><span class="shot-bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Journey editor</span></span><span class="pill pill-accent">Saved</span></div><img src="assets/09-journey-editor.png" width="1440" height="1000" loading="lazy" alt="Visual journey editor with step cards, inline validation, drag handles and a Run journey button."></div>
+            <figcaption><strong>Journey editor.</strong> Add, reorder and configure steps with inline validation and run-from-step.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="shot"><div class="shot-bar"><span class="shot-bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Overview dashboard</span></span><span class="pill pill-accent">Demo data</span></div><img src="assets/05-overview.png" width="1440" height="1000" loading="lazy" alt="Overview dashboard with real execution metrics, pass rate, charts and recent failures."></div>
+            <figcaption><strong>Overview.</strong> Real metrics, pass rate, duration charts and recent failures from the database.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="shot"><div class="shot-bar"><span class="shot-bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Visual baselines</span></span><span class="pill pill-success">MATCH</span></div><img src="assets/13-baselines.png" width="1440" height="1000" loading="lazy" alt="Visual baselines page showing approved step screenshots and pixel comparison results."></div>
+            <figcaption><strong>Visual regression.</strong> Approve a baseline, then compare later runs by changed pixels and percentage.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="shot"><div class="shot-bar"><span class="shot-bar-left"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Guided demo</span></span><span class="pill pill-accent">Real runs</span></div><img src="assets/02-guided-demo.png" width="1440" height="1000" loading="lazy" alt="Guided demo page listing the seeded demo journeys, including two marked as intentional failures."></div>
+            <figcaption><strong>Guided demo.</strong> Five journeys expected to pass and two marked as intentional failures.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verification -->
+    <section class="section section-alt" id="verification">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Verification</p>
+          <h2>Checked locally and on GitHub Actions.</h2>
+          <p class="section-intro">These are the results recorded for the current repository. Where something was not verified, it says so.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td>TypeScript typecheck (all workspaces)</td><td><span class="ok">Passed</span></td></tr>
+              <tr><td>ESLint (web, zero warnings)</td><td><span class="ok">Passed</span></td></tr>
+              <tr><td>Automated tests (unit, integration, real Chromium)</td><td><span class="ok">Passed</span> — 60 tests in 8 files</td></tr>
+              <tr><td>HTTP smoke test against production server, worker and demo store</td><td><span class="ok">Passed</span> — 79/79 checks</td></tr>
+              <tr><td>CI workflow on GitHub</td><td><span class="ok">Passed</span> — <a href="https://github.com/Parrot-tries/tracezero/actions/runs/49973475966" rel="noopener">run 49973475966</a></td></tr>
+              <tr><td>Browser verification workflow on GitHub</td><td><span class="ok">Passed</span> — <a href="https://github.com/Parrot-tries/tracezero/actions/runs/49972347216" rel="noopener">run 49972347216</a></td></tr>
+              <tr><td>Public deployment (Vercel / container host)</td><td><span class="warn">Not deployed</span> — run locally with the quick start</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section class="section" id="quick-start">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Quick start</p>
+          <h2>Run the whole stack on your machine.</h2>
+          <p class="section-intro">No cloud accounts, paid APIs or AI services are needed. You need Node.js 20 or newer and npm 10 or newer.</p>
+        </div>
+        <div class="grid grid-2" style="align-items:start">
+          <div class="code-card reveal">
+            <div class="code-head">
+              <span>terminal · local mode</span>
+              <button class="copy-btn" type="button" data-copy-target="quickstart-code" aria-label="Copy quick start commands">
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 4.5V3.2c0-.7-.5-1.2-1.2-1.2H3.2C2.5 2 2 2.5 2 3.2v5.1c0 .7.5 1.2 1.2 1.2h1.3" stroke="currentColor" stroke-width="1.3"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+<pre id="quickstart-code"><span class="c"># 1. Install dependencies and generate the Prisma client</span>
+npm install
+npx prisma generate
+
+<span class="c"># 2. Create your environment file and set SESSION_SECRET</span>
+cp .env.example .env
+
+<span class="c"># 3. Create the SQLite database and seed the demo workspace</span>
+npm run db:migrate
+npm run db:seed
+
+<span class="c"># 4. Start the demo store (port 3001)</span>
+npm run build:demo
+npm run start:demo
+
+<span class="c"># 5. Start the worker (second terminal)</span>
+npm run worker
+
+<span class="c"># 6. Start the dashboard (third terminal, port 3000)</span>
+npm run build:web
+npm run start:web</pre>
+          </div>
+          <div class="reveal">
+            <div class="card" style="height:auto">
+              <h3>Open the guided demo</h3>
+              <p>Visit <code>http://localhost:3000/demo</code> and click <strong>Enter the demo workspace</strong>, or sign in with the seeded demo account:</p>
+              <div class="code-card" style="margin-top:14px">
+                <div class="code-head"><span>demo account</span></div>
+<pre>email:    demo@tracezero.dev
+password: tracezero-demo</pre>
+              </div>
+              <p style="margin-top:16px">Run the five passing journeys and the two intentionally failing journeys. The worker drives Chromium and the results come from the database.</p>
+            </div>
+            <div class="card" style="margin-top:16px;height:auto">
+              <h3>Run journeys from the command line</h3>
+              <p>No database is needed for the standalone verifier. It uses the same execution engine as the worker.</p>
+              <div class="code-card" style="margin-top:14px">
+                <div class="code-head">
+                  <span>terminal · CLI verifier</span>
+                  <button class="copy-btn" type="button" data-copy-target="cli-code" aria-label="Copy CLI commands">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 4.5V3.2c0-.7-.5-1.2-1.2-1.2H3.2C2.5 2 2 2.5 2 3.2v5.1c0 .7.5 1.2 1.2 1.2h1.3" stroke="currentColor" stroke-width="1.3"/></svg>
+                    <span class="copy-label">Copy</span>
+                  </button>
+                </div>
+<pre id="cli-code">npm run demo:run          <span class="c"># 5 passing journeys</span>
+npm run demo:run -- --all <span class="c"># + 2 intentional failures</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey format -->
+    <section class="section section-alt" id="format">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Journey format</p>
+          <h2>Plain JSON. Strict validation. No scripts.</h2>
+          <p class="section-intro">A journey is a versioned JSON document. TRACEZERO never runs JavaScript from a journey; it only executes the 15 supported actions.</p>
+        </div>
+        <div class="grid grid-2" style="align-items:start">
+          <div class="code-card reveal">
+            <div class="code-head"><span>examples/journeys/add-to-cart.json</span></div>
+<pre>{
+  <span class="b">"version"</span>: 1,
+  <span class="b">"name"</span>: "Add product to cart",
+  <span class="b">"steps"</span>: [
+    { "id": "step-1", "action": "navigate", "url": "/products/signal-keyboard" },
+    { "id": "step-2", "action": "assertText",
+      "selector": "[data-testid='product-title']",
+      "expectedText": "Signal Mechanical Keyboard" },
+    { "id": "step-3", "action": "click", "selector": "[data-testid='add-to-cart']" },
+    { "id": "step-4", "action": "assertText",
+      "selector": "[data-testid='cart-count']", "expectedText": "1" },
+    { "id": "step-5", "action": "screenshot" }
+  ]
+}</pre>
+          </div>
+          <div class="reveal">
+            <div class="card" style="height:auto">
+              <h3>Supported actions</h3>
+              <p>Each action has strict fields. Unknown actions and unknown fields are rejected with a readable path.</p>
+              <div class="chips">
+                <span class="chip">navigate</span><span class="chip">click</span><span class="chip">fill</span><span class="chip">select</span><span class="chip">check</span><span class="chip">uncheck</span><span class="chip">wait</span><span class="chip">assertVisible</span><span class="chip">assertHidden</span><span class="chip">assertText</span><span class="chip">assertUrl</span><span class="chip">screenshot</span><span class="chip">assertCount</span><span class="chip">assertEnabled</span><span class="chip">assertDisabled</span>
+              </div>
+            </div>
+            <div class="card" style="margin-top:16px;height:auto">
+              <h3>Execution states</h3>
+              <p><span class="pill pill-success">PASSED</span> every executed step passed · <span class="pill pill-failure">FAILED</span> assertion or interaction failed · <span class="pill pill-accent">TIMED_OUT</span> global limit exceeded · <span class="pill">CANCELLED</span> stopped by request · <span class="pill">ERROR</span> infrastructure could not run.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CI -->
+    <section class="section" id="ci">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Continuous integration</p>
+          <h2>Fail the pull request, not the release.</h2>
+          <p class="section-intro">The repository ships a reusable GitHub Actions workflow and a standalone CLI that uses the same execution engine as the worker. It builds the demo store, starts it, runs the journeys you select, uploads screenshots and reports, and exits non-zero when a journey fails.</p>
+          <ul class="check-list">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Choose journeys with the <code>journeys</code> workflow input</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Artifacts: <code>verify-artifacts/</code> with summary, JSON/HTML reports and PNG evidence</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No secrets required; no cloud services needed</span></li>
+          </ul>
+          <p style="margin-top:22px"><a class="btn btn-secondary btn-sm" href="https://github.com/Parrot-tries/tracezero/blob/main/.github/workflows/browser-verification.yml" rel="noopener">Open the workflow file</a></p>
+        </div>
+        <div class="code-card reveal">
+          <div class="code-head"><span>.github/workflows/browser-verification.yml</span></div>
+<pre><span class="b">on</span>:
+  <span class="b">workflow_dispatch</span>:
+    <span class="b">inputs</span>:
+      <span class="b">journeys</span>:
+        <span class="b">description</span>: <span class="g">'Journey JSON files (comma separated)'</span>
+        <span class="b">default</span>: <span class="g">'examples/journeys/homepage-navigation.json,...'</span>
+  <span class="b">workflow_call</span>:
+    <span class="b">inputs</span>:
+      <span class="b">journeys</span>: { <span class="b">type</span>: string, <span class="b">required</span>: false }
+
+<span class="b">jobs</span>:
+  <span class="b">verify</span>:
+    <span class="b">runs-on</span>: ubuntu-latest
+    <span class="b">steps</span>:
+      - <span class="b">uses</span>: actions/checkout@v4
+      - <span class="b">uses</span>: actions/setup-node@v4
+        <span class="b">with</span>: { <span class="b">node-version</span>: 22, <span class="b">cache</span>: npm }
+      - <span class="b">run</span>: npm ci
+      - <span class="b">run</span>: npx playwright install --with-deps chromium
+      - <span class="b">run</span>: npm run build -w @tracezero/demo
+      - <span class="b">run</span>: npm run verify -- --journeys "${{ inputs.journeys }}"
+      - <span class="b">uses</span>: actions/upload-artifact@v4
+        <span class="b">if</span>: always()
+        <span class="b">with</span>:
+          <span class="b">name</span>: tracezero-evidence
+          <span class="b">path</span>: verify-artifacts/</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Docs -->
+    <section class="section section-alt" id="docs">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Documentation</p>
+          <h2>Honest documentation, written from the implementation.</h2>
+          <p class="section-intro">Setup, journey format, execution states, the URL security model, deployment topology and known limitations. If something is not implemented, it is not documented as working.</p>
+        </div>
+        <div class="doc-grid">
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/README.md" rel="noopener"><strong>README</strong><span>Overview, setup, commands and verification results</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/architecture.md" rel="noopener"><strong>Architecture</strong><span>Components, data flow and design choices</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/journey-format.md" rel="noopener"><strong>Journey format</strong><span>Schema, 15 actions and validation rules</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/execution-engine.md" rel="noopener"><strong>Execution engine</strong><span>Lifecycle, states, failures and evidence</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/security-model.md" rel="noopener"><strong>Security model</strong><span>Threat model, URL policy and residual risks</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/deployment.md" rel="noopener"><strong>Deployment</strong><span>Vercel, worker container, PostgreSQL and S3</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/KNOWN_ISSUES.md" rel="noopener"><strong>Known issues</strong><span>Real gaps and what is not verified</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/CONTRIBUTING.md" rel="noopener"><strong>Contributing</strong><span>Development workflow and pull request rules</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="get-started">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div>
+            <p class="eyebrow">Open source · MIT license</p>
+            <h2 style="margin-top:10px">Read the code. Run the tests. Break a journey on purpose.</h2>
+            <p>Everything on this page comes from the public repository: dashboard, API, worker, execution engine, demo store, tests and docs.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/Parrot-tries/tracezero" rel="noopener">Open the repository</a>
+            <a class="btn btn-secondary" href="#quick-start">Quick start</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <span>© <span id="year">2026</span> TRACEZERO · MIT License</span>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Parrot-tries/tracezero" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/README.md" rel="noopener">README</a></li>
+          <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/SECURITY.md" rel="noopener">Security</a></li>
+          <li><a href="https://github.com/Parrot-tries/tracezero/actions" rel="noopener">Actions</a></li>
+          <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/LICENSE" rel="noopener">License</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">This is a static landing page hosted on GitHub Pages. The TRACEZERO application is not hosted here; run it locally with the quick start commands above.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

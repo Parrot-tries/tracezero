@@ -74,6 +74,7 @@ Last updated: 2026-12-17. Status legend: **Done** (implemented and verified in t
 | Security documentation | Done (`SECURITY.md`, `docs/security-model.md`) |
 | Deployment configuration | Configured, not deployed (`vercel.json`, `Dockerfile`, `docs/deployment.md`) |
 | Professional README with real screenshots | Done (`docs/screenshots/*.png` captured from running app) |
+| Public static landing page on GitHub Pages | Done (`site/`, deployed by `.github/workflows/pages.yml`) |
 | Automated test suite | Done (60 tests, 8 files; all passing at hand-off) |
 | Maintained logs | `BUILD_LOG.md`, `BUILD_PLAN.md`, `ARCHITECTURE_DECISIONS.md`, `KNOWN_ISSUES.md`, this file |
 

@@ -96,6 +96,7 @@ Running record of what was built, what was run, what failed and how it was fixed
 - `docs/architecture.md`, `docs/deployment.md`, `docs/journey-format.md`, `docs/execution-engine.md`, `docs/security-model.md`.
 - `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` (MIT), issue templates, PR template.
 - Git repository initialized with descriptive commits on `main`; pushed to the public GitHub repository https://github.com/Parrot-tries/tracezero.
+- Added a self-contained static landing page in `site/` and a GitHub Pages workflow (`.github/workflows/pages.yml`); published at https://parrot-tries.github.io/tracezero/.
 
 ## Commands reference (exact)
 

@@ -10,13 +10,15 @@ A passing unit test does not prove that an application works for its users. TRAC
 
 ![TRACEZERO landing page](docs/screenshots/01-landing.png)
 
-| Execution report (real run, real baseline) | Journey editor |
+| Execution report (real run) | Journey editor |
 | --- | --- |
-| ![Passed execution report with visual comparison](docs/screenshots/12-passed-execution-report.png) | ![Journey editor](docs/screenshots/09-journey-editor.png) |
+| ![Passed execution report for the Complete checkout journey](docs/screenshots/12-passed-execution-report.png) | ![Journey editor](docs/screenshots/09-journey-editor.png) |
 | **Intentionally failing demo journey** | **Overview dashboard** |
 | ![Failed execution report](docs/screenshots/11-failed-execution-report.png) | ![Overview dashboard](docs/screenshots/05-overview.png) |
 
 All screenshots in `docs/screenshots/` were captured with Playwright from the running application using real worker executions of the seeded demo project.
+
+**Landing page:** <https://parrot-tries.github.io/tracezero/> — a static page in `site/`, published with GitHub Pages by `.github/workflows/pages.yml`.
 
 ---
 
@@ -108,7 +110,8 @@ prisma/                schema, migrations, seed
 examples/journeys/     5 passing + 2 intentionally failing journeys
 scripts/               run-demo.ts, screenshots.ts
 docs/                  architecture, deployment, journey format, execution engine, security model, screenshots
-.github/               CI, reusable browser verification workflow, issue/PR templates
+site/                  static landing page published to GitHub Pages
+.github/               CI, reusable browser verification workflow, Pages deploy, issue/PR templates
 ```
 
 ### Tech stack
@@ -403,6 +406,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 - [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md)
 - [BUILD_LOG.md](BUILD_LOG.md) · [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) · [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
+- [Landing page](https://parrot-tries.github.io/tracezero/) (source: `site/`)
 
 ## License
 
