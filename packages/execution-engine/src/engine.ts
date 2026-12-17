@@ -399,6 +399,7 @@ export async function runJourney(params: RunJourneyParams): Promise<RunJourneyRe
 
   let cancelled = false;
   let globalTimeoutHit = false;
+  let timedOut = false;
   let stepRunning = false;
   let loopFinished = false;
   let hookError: unknown = null;
@@ -616,13 +617,19 @@ export async function runJourney(params: RunJourneyParams): Promise<RunJourneyRe
 
       const remaining = deadline - Date.now();
       if (remaining <= 0 || globalTimeoutHit) {
+        timedOut = true;
         await hooks.onStepFinished?.(
           skipRecord(i, `Skipped: execution exceeded the global timeout of ${config.globalTimeoutMs} ms.`),
         );
         continue;
       }
 
-      const stepTimeout = Math.max(100, Math.min(step.timeoutMs ?? config.stepTimeoutMs, remaining));
+      // The step timeout can never exceed the remaining global budget. When the
+      // budget is what cuts a step short, the run must be reported as TIMED_OUT
+      // even if the step's own wait rejected a moment before the global timer.
+      const requestedStepTimeout = step.timeoutMs ?? config.stepTimeoutMs;
+      const clippedByGlobal = requestedStepTimeout > remaining;
+      const stepTimeout = Math.max(100, Math.min(requestedStepTimeout, remaining));
       const stepStartedAt = new Date();
       await hooks.onStepStarted?.({ stepIndex: i, stepKey: step.id, actionType: step.action, startedAt: stepStartedAt });
 
@@ -669,11 +676,18 @@ export async function runJourney(params: RunJourneyParams): Promise<RunJourneyRe
       let errorCat: ErrorCategory | null = null;
       let note: string | null = null;
 
+      const hitGlobalDeadline =
+        !attempt?.ok &&
+        (globalTimeoutHit ||
+          Date.now() >= deadline ||
+          (clippedByGlobal && duration >= stepTimeout - 100));
+      if (hitGlobalDeadline) timedOut = true;
+
       if (cancelled) {
         status = 'FAILED';
         errorCat = 'CANCELLED';
         errorMsg = 'Execution was cancelled while this step was running.';
-      } else if (globalTimeoutHit) {
+      } else if (hitGlobalDeadline) {
         status = 'FAILED';
         errorCat = 'TIMEOUT';
         errorMsg = `Execution exceeded the global timeout of ${config.globalTimeoutMs} ms during this step.`;
@@ -739,7 +753,7 @@ export async function runJourney(params: RunJourneyParams): Promise<RunJourneyRe
     }
 
     // Final evidence capture (execution-level, not tied to a step).
-    if (!cancelled && !globalTimeoutHit && config.screenshotPolicy !== 'none' && page && !page.isClosed()) {
+    if (!cancelled && !globalTimeoutHit && !timedOut && config.screenshotPolicy !== 'none' && page && !page.isClosed()) {
       try {
         await uploadScreenshot(page, null, 'FINAL_SCREENSHOT', true, 5000);
       } catch (error) {
@@ -753,7 +767,7 @@ export async function runJourney(params: RunJourneyParams): Promise<RunJourneyRe
       outcome = 'CANCELLED';
       errorCategory = 'CANCELLED';
       errorSummary = 'Execution was cancelled.';
-    } else if (globalTimeoutHit) {
+    } else if (globalTimeoutHit || timedOut) {
       outcome = 'TIMED_OUT';
       errorCategory = 'TIMEOUT';
       errorSummary = `Execution exceeded the global timeout of ${config.globalTimeoutMs} ms.`;
@@ -768,9 +782,9 @@ export async function runJourney(params: RunJourneyParams): Promise<RunJourneyRe
     }
   } catch (error) {
     outcome = 'ERROR';
-    errorCategory = isClosedError(error) && globalTimeoutHit ? 'TIMEOUT' : 'BROWSER_ERROR';
+    errorCategory = isClosedError(error) && (globalTimeoutHit || timedOut) ? 'TIMEOUT' : 'BROWSER_ERROR';
     errorSummary = `Execution could not complete: ${errorMessage(error).slice(0, 1000)}`;
-    if (globalTimeoutHit) {
+    if (globalTimeoutHit || timedOut) {
       outcome = 'TIMED_OUT';
       errorCategory = 'TIMEOUT';
       errorSummary = `Execution exceeded the global timeout of ${config.globalTimeoutMs} ms.`;

@@ -271,5 +271,7 @@ describe('runJourney (real Chromium against a local fixture)', () => {
     expect(result.status).toBe('TIMED_OUT');
     expect(result.errorCategory).toBe('TIMEOUT');
     expect(result.errorSummary).toContain('global timeout');
+    expect(run.steps[1].status).toBe('FAILED');
+    expect(run.steps[1].errorCategory).toBe('TIMEOUT');
   });
 });
