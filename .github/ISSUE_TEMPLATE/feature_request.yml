@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest a concrete improvement or a new capability.
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TRACEZERO is evidence-first and deliberately small. Features that add actions, permissions or external services should explain the engineering need.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which developer workflow is hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should TRACEZERO do? Mention alternatives you considered.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web dashboard
+        - API routes
+        - Execution worker / engine
+        - Journey schema / editor
+        - Reports
+        - Visual comparison
+        - Demo store
+        - GitHub Actions / CLI verifier
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and data implications
+      description: New URL access, browser capabilities, stored data, secrets or permission changes. Write "none" if not applicable.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: The core feature can work without AI or paid external services.
+        - label: The feature does not require executing arbitrary JavaScript from a journey.

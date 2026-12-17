@@ -1,0 +1,120 @@
+name: Browser verification
+
+# Reusable workflow: runs real Chromium journeys against the sample store and
+# uploads screenshots, HTML/JSON reports and a summary. No secrets are needed.
+#
+# Enable by running it manually (Actions -> Browser verification -> Run workflow)
+# or call it from another workflow:
+#
+#   jobs:
+#     verify:
+#       uses: <owner>/<repo>/.github/workflows/browser-verification.yml@main
+#       with:
+#         journeys: examples/journeys/homepage-navigation.json,examples/journeys/add-to-cart.json
+
+on:
+  workflow_dispatch:
+    inputs:
+      journeys:
+        description: 'Comma-separated example journey files (default: the 5 passing journeys)'
+        required: false
+        type: string
+        default: 'examples/journeys/homepage-navigation.json,examples/journeys/product-discovery.json,examples/journeys/add-to-cart.json,examples/journeys/form-validation.json,examples/journeys/complete-checkout.json'
+      base_url:
+        description: 'Base URL the journeys run against'
+        required: false
+        type: string
+        default: 'http://127.0.0.1:3001'
+      screenshot_policy:
+        description: 'Screenshot policy: every-step, failure or none'
+        required: false
+        type: choice
+        default: 'every-step'
+        options:
+          - every-step
+          - failure
+          - none
+  workflow_call:
+    inputs:
+      journeys:
+        description: 'Comma-separated example journey files'
+        required: false
+        type: string
+        default: 'examples/journeys/homepage-navigation.json,examples/journeys/product-discovery.json,examples/journeys/add-to-cart.json,examples/journeys/form-validation.json,examples/journeys/complete-checkout.json'
+      base_url:
+        description: 'Base URL the journeys run against'
+        required: false
+        type: string
+        default: 'http://127.0.0.1:3001'
+      screenshot_policy:
+        description: 'Screenshot policy: every-step, failure or none'
+        required: false
+        type: string
+        default: 'every-step'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Execute journeys in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEMO_APP_URL: http://127.0.0.1:3001
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build demo store
+        run: npm run build -w @tracezero/demo
+
+      - name: Start demo store
+        run: |
+          npm run start -w @tracezero/demo > demo-server.log 2>&1 &
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:3001/ > /dev/null; then
+              echo "Demo store is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Demo store did not become ready in time."
+          cat demo-server.log
+          exit 1
+
+      - name: Execute selected journeys
+        run: |
+          npm run verify -- \
+            --journeys "${{ inputs.journeys }}" \
+            --base-url "${{ inputs.base_url }}" \
+            --screenshot-policy "${{ inputs.screenshot_policy }}" \
+            --out verify-artifacts \
+            --allow-local
+
+      - name: Upload verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracezero-verification-artifacts
+          path: |
+            verify-artifacts/
+            demo-server.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Stop demo store
+        if: always()
+        run: pkill -f "next start -p 3001" || true

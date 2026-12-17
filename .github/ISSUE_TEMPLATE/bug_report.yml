@@ -1,0 +1,63 @@
+name: Bug report
+description: Report something that is broken or behaves differently than documented.
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve TRACEZERO. Do not paste secrets, tokens, `.env` contents or private URLs.
+        For security vulnerabilities, follow SECURITY.md instead of opening a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+      placeholder: Running a journey that contains a screenshot step leaves the execution in QUEUED state even though the worker logs a heartbeat.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, journey JSON (redact private URLs) or UI steps.
+      placeholder: |
+        1. npm run db:seed
+        2. npm run worker
+        3. Run journey "Homepage navigation"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web dashboard
+        - API routes
+        - Execution worker / engine
+        - Journey schema / editor
+        - Reports
+        - Visual comparison
+        - Demo store
+        - GitHub Actions / CLI verifier
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: Output of `git rev-parse --short HEAD`
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, npm version, browser version, database mode.
+      placeholder: Windows 11, Node 22.x, npm 11.x, SQLite
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or report excerpts
+      description: Worker output, error code and message, report ID. Remove secrets first.
+      render: shell
