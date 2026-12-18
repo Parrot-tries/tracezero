@@ -73,7 +73,7 @@ Database rows hold storage keys, never absolute paths. Serving goes through owne
 - SQLite writes are serialised. The guarded claim is safe for multiple workers, but SQLite is not recommended for high concurrency; switch to PostgreSQL for production (see `docs/deployment.md`).
 - The worker processes one execution at a time per worker (`WORKER_CONCURRENCY` configurable); Chromium is launched per execution and closed deterministically in `finally`.
 - Execution history is paginated (20 per page); evidence images use lazy loading and are never all loaded on list pages. Report pages load relation rows for one execution.
-- Screenshots are compressed PNGs; large full-page screenshots can be several hundred KB. No evidence retention/cleanup job exists yet.
+- Screenshots are compressed PNGs; large full-page screenshots can be several hundred KB. Console and network events are capped at 500 stored rows per channel per execution by default. No evidence retention/cleanup job exists yet.
 
 ## Significant structural decisions
 

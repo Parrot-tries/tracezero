@@ -182,6 +182,8 @@ All variables are read from the repository root `.env` (loaded by `apps/web/next
 | `WORKER_POLL_INTERVAL_MS` | `1000` | worker | Queue poll interval. |
 | `WORKER_CONCURRENCY` | `1` | worker | Number of executions the worker processes at once. |
 | `WORKER_HEARTBEAT_TTL_MS` | `15000` | web, worker | A worker is shown offline when no heartbeat arrived within this window. |
+| `TRACEZERO_WORKER_MAX_CONSOLE_EVENTS`, `TRACEZERO_WORKER_MAX_NETWORK_EVENTS` | `500` | worker | Per-execution caps on stored console and network rows (0–5000; invalid values fall back to 500). Events over the cap are dropped and the number dropped is logged once. |
+| `TRACEZERO_VERIFY_MAX_CONSOLE_EVENTS`, `TRACEZERO_VERIFY_MAX_NETWORK_EVENTS` | `500` | verify CLI | Per-journey caps on console and network events kept in `npm run verify` reports (0–5000). |
 | `DEMO_APP_URL` | `http://localhost:3001` | tooling/scripts | Sample store URL. |
 | `TRACEZERO_ENABLE_DEMO_LOGIN` | `true` | web | Enables `POST /api/auth/demo-login` for the seeded demo account. Disable in production if not wanted. |
 | `TRACEZERO_NO_SANDBOX` | unset | worker (containers) | Adds `--no-sandbox` to Chromium (used by the worker Dockerfile). |

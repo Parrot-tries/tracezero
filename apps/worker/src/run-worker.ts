@@ -26,6 +26,7 @@ import {
   type StepStatus,
 } from '@tracezero/journey-schema';
 import { compareExecutionWithBaselines } from './visual';
+import { createEventBudget, resolveEventLimit } from './event-limits';
 import { REPO_ROOT, requireDatabaseUrl } from './env';
 
 const WORKER_VERSION = '0.1.0';
@@ -162,6 +163,8 @@ export async function processExecution(executionId: string, storage: EvidenceSto
     select: { id: true, stepIndex: true, stepKey: true },
     orderBy: { stepIndex: 'asc' },
   });
+  const consoleBudget = createEventBudget(resolveEventLimit(process.env.TRACEZERO_WORKER_MAX_CONSOLE_EVENTS));
+  const networkBudget = createEventBudget(resolveEventLimit(process.env.TRACEZERO_WORKER_MAX_NETWORK_EVENTS));
   const rowByIndex = new Map(stepRows.map((row) => [row.stepIndex, row.id]));
   const rowByStepKey = new Map(stepRows.map((row) => [row.stepKey, row.id]));
 
@@ -227,6 +230,7 @@ export async function processExecution(executionId: string, storage: EvidenceSto
     },
 
     onConsole: async (event) => {
+      if (!consoleBudget.tryStore()) return;
       await prisma.consoleEvent.create({
         data: {
           executionId,
@@ -239,6 +243,7 @@ export async function processExecution(executionId: string, storage: EvidenceSto
     },
 
     onNetwork: async (event) => {
+      if (!networkBudget.tryStore()) return;
       await prisma.networkEvent.create({
         data: {
           executionId,
@@ -282,6 +287,12 @@ export async function processExecution(executionId: string, storage: EvidenceSto
     const message = error instanceof Error ? error.message : String(error);
     await finishWithError(executionId, `Unexpected worker error: ${message}`, startedAt);
     return null;
+  }
+
+  if (consoleBudget.dropped > 0 || networkBudget.dropped > 0) {
+    console.warn(
+      `[tracezero-worker] execution ${executionId} event cap reached: stored ${consoleBudget.stored}/${consoleBudget.limit} console and ${networkBudget.stored}/${networkBudget.limit} network event(s); dropped ${consoleBudget.dropped} console and ${networkBudget.dropped} network event(s).`,
+    );
   }
 
   const finalised = await finalizeExecution(executionId, {

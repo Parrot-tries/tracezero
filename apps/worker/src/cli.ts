@@ -17,6 +17,7 @@ import {
   type JourneyDefinition,
 } from '@tracezero/journey-schema';
 import { buildReport, renderHtmlReport } from '@tracezero/reporting';
+import { createEventBudget, resolveEventLimit } from './event-limits';
 
 /**
  * Standalone journey runner for CI and local verification.
@@ -211,6 +212,8 @@ async function main(): Promise<number> {
     const evidence: EvidenceUpload[] = [];
     const consoleEvents: ConsoleRecord[] = [];
     const networkEvents: NetworkRecord[] = [];
+    const consoleBudget = createEventBudget(resolveEventLimit(process.env.TRACEZERO_VERIFY_MAX_CONSOLE_EVENTS));
+    const networkBudget = createEventBudget(resolveEventLimit(process.env.TRACEZERO_VERIFY_MAX_NETWORK_EVENTS));
 
     const result = await runJourney({
       executionId,
@@ -228,10 +231,10 @@ async function main(): Promise<number> {
           evidence.push(item);
         },
         onConsole: (event) => {
-          if (consoleEvents.length < 500) consoleEvents.push(event);
+          if (consoleBudget.tryStore()) consoleEvents.push(event);
         },
         onNetwork: (event) => {
-          if (networkEvents.length < 500) networkEvents.push(event);
+          if (networkBudget.tryStore()) networkEvents.push(event);
         },
       },
     });
@@ -350,6 +353,11 @@ async function main(): Promise<number> {
     }
     if (networkEvents.length > 0) {
       console.log(`[verify]           network events: ${networkEvents.length}`);
+    }
+    if (consoleBudget.dropped > 0 || networkBudget.dropped > 0) {
+      console.log(
+        `[verify]           event cap reached: dropped ${consoleBudget.dropped} console and ${networkBudget.dropped} network event(s) (limits ${consoleBudget.limit}/${networkBudget.limit}).`,
+      );
     }
   }
 
