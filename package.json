@@ -25,6 +25,7 @@
     "db:seed": "node scripts/ensure-dirs.mjs && tsx prisma/seed.ts",
     "db:reset": "node scripts/ensure-dirs.mjs && prisma migrate reset --force",
     "verify": "tsx apps/worker/src/cli.ts",
+    "cleanup": "tsx apps/worker/src/cleanup-cli.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "npm run typecheck --workspaces --if-present",

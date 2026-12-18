@@ -92,6 +92,6 @@ Screenshots can contain any content visible on the tested page, including person
 - No multi-factor authentication or API tokens for machine clients (CI uses the standalone CLI instead).
 - No CSRF token beyond `SameSite=Lax` + JSON-only bodies.
 - No audit log of who changed or deleted projects/journeys/baselines.
-- No automated evidence retention/cleanup job; deleting a project removes rows and stored files through the API, but abandoned local evidence directories are not garbage-collected.
+- Retention is a manual worker CLI (`npm run cleanup -- --older-than-days <days>`), not a daemon; deleting a project or journey removes rows and stored files through the API, while abandoned local evidence directories not referenced by rows are not garbage-collected. No scheduler is built in.
 - S3 adapter is typechecked but not live-tested.
 - The `/api/health` endpoint is public and reveals whether a worker is online; it does not expose project data.

@@ -246,7 +246,13 @@ npm run demo:run -- --all
 # Run specific journey files yourself
 npm run verify -- --journeys examples/journeys/homepage-navigation.json,examples/journeys/add-to-cart.json \
   --base-url http://127.0.0.1:3001 --out verify-artifacts --screenshot-policy every-step --allow-local
+
+# Prune executions older than 30 days (preview first; deletes rows and stored evidence files)
+npm run cleanup -- --older-than-days 30 --dry-run
+npm run cleanup -- --older-than-days 30
 ```
+
+The retention CLI (`npm run cleanup -- --older-than-days <days> [--dry-run] [--project <id>] [--limit <n>] [--json]`) removes only terminal executions (`PASSED`, `FAILED`, `CANCELLED`, `TIMED_OUT`, `ERROR`) whose `finishedAt` — or `createdAt` when `finishedAt` is null — is older than the window. Database cascades remove steps, evidence rows, console/network events and visual comparisons; stored evidence and diff files are then deleted best-effort (exit code 1 if any file deletion fails, with the failed keys listed). Queued/running executions and baselines are never touched. Exit codes: `0` success, `1` error or failed file deletion, `64` invalid arguments. There is no built-in scheduler; run it from cron/Task Scheduler.
 
 ### REST API overview
 
@@ -394,7 +400,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 - SQLite writes are serialised; the queue is database-backed and intended for modest concurrency. No rate limiting on auth endpoints. No password reset, email verification or profile editing.
 - Visual comparison is exact pixel comparison after optional masking; dynamic content needs masks. Only Chromium is supported.
 - Single-user ownership model; no teams, roles or sharing. Baselines have no UI to re-activate an older inactive baseline (re-approve a screenshot instead).
-- Screenshots are captured as PNG; evidence is stored per screenshot with no retention/cleanup job yet.
+- Screenshots are captured as PNG; evidence is stored per screenshot. Retention is manual via `npm run cleanup` (no background scheduler); deleting a project or journey still removes its rows and files through the API.
 - No mobile app; desktop layouts are responsive down to mobile widths but small-screen tables scroll horizontally.
 
 ## Roadmap
@@ -403,7 +409,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 - Scheduled runs and CI API tokens (scoped machine authentication)
 - Step-level execution status streaming, run comparison between two executions
 - Baseline management improvements (re-activate, annotate, per-step masking UI)
-- Evidence retention policy and project export/import
+- Manual evidence retention (`npm run cleanup`) and project export/import
 - Webhook notifications on failures
 
 ## Documentation
