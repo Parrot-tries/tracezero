@@ -1,6 +1,6 @@
 # TRACEZERO
 
-*EVERY CRITICAL USER JOURNEY, PROVEN.*
+*EVERY CRITICAL USER JOURNEY, PROVEN.
 
 TRACEZERO is an evidence-first browser journey verification platform. You define a user journey as a versioned JSON document, a real Node.js worker drives Chromium through it, and TRACEZERO stores the proof: step results, expected vs actual values, screenshots, browser console events, failed network requests, pixel comparisons against approved baselines, and downloadable reports.
 
