@@ -1,6 +1,6 @@
 # TRACEZERO
 
-EVERY CRITICAL USER JOURNEY, PROVEN.
+**EVERY CRITICAL USER JOURNEY, PROVEN.**
 
 TRACEZERO is an evidence-first browser journey verification platform. You define a user journey as a versioned JSON document, a real Node.js worker drives Chromium through it, and TRACEZERO stores the proof: step results, expected vs actual values, screenshots, browser console events, failed network requests, pixel comparisons against approved baselines, and downloadable reports.
 
@@ -27,6 +27,8 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 **Landing page (live):** <https://parrot-tries.github.io/tracezero/> — the static page in `site/`, published with GitHub Pages by `.github/workflows/pages.yml`.
 
 **Landing page (source):** `site/index.html` and `site/assets/`.
+
+**Portfolio case study:** <https://parrot-tries.github.io/#project-tracezero>
 
 ---
 
@@ -423,6 +425,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 - [BUILD_LOG.md](BUILD_LOG.md) · [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) · [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
 - [Landing page](https://parrot-tries.github.io/tracezero/) (source: `site/`)
+- [Portfolio case study](https://parrot-tries.github.io/#project-tracezero)
 
 ## License
 
