@@ -2,6 +2,15 @@
 
 **EVERY CRITICAL USER JOURNEY, PROVEN.**
 
+[![CI](https://github.com/Parrot-tries/tracezero/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/tracezero/actions/workflows/ci.yml)
+[![Browser verification](https://github.com/Parrot-tries/tracezero/actions/workflows/browser-verification.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/tracezero/actions/workflows/browser-verification.yml)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](https://www.typescriptlang.org)
+[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+[Live site](https://parrot-tries.github.io/tracezero/) · [Portfolio case study](https://parrot-tries.github.io/#project-tracezero) · [Quick start](#quick-start-local-mode-no-cloud-credentials) · [Docs](#documentation)
+
 TRACEZERO is an evidence-first browser journey verification platform. You define a user journey as a versioned JSON document, a real Node.js worker drives Chromium through it, and TRACEZERO stores the proof: step results, expected vs actual values, screenshots, browser console events, failed network requests, pixel comparisons against approved baselines, and downloadable reports.
 
 A passing unit test does not prove that an application works for its users. TRACEZERO checks the things users actually hit: broken navigation, failed clicks and form fills, missing elements, wrong page state, failed assertions, console errors, failed network requests, unexpected visual changes and broken checkout flows.
@@ -31,6 +40,13 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 **Portfolio case study:** <https://parrot-tries.github.io/#project-tracezero>
 
 ---
+
+## Contents
+
+- [What is in the box](#what-is-in-the-box) · [The problem](#the-problem) · [Main features](#main-features) · [Architecture](#architecture)
+- [Prerequisites](#prerequisites) · [Quick start](#quick-start-local-mode-no-cloud-credentials) · [Creating and running a journey](#creating-and-running-a-journey) · [Visual regression workflow](#visual-regression-workflow)
+- [Guided demo](#guided-demo) · [Execution states and failure categories](#execution-states-and-failure-categories) · [Tests and quality checks](#tests-and-quality-checks) · [GitHub Actions](#github-actions)
+- [Deployment](#deployment) · [Security considerations](#security-considerations) · [Known limitations](#known-limitations) · [Roadmap](#roadmap) · [Documentation](#documentation) · [License](#license)
 
 ## What is in the box
 
@@ -340,7 +356,7 @@ npm run build        # production builds of demo store and web dashboard
 | `npm test` | Passed — 60 tests in 8 files (unit, integration, real Chromium) |
 | HTTP smoke test against production web server + worker + demo store | 79/79 checks passed (auth, projects, validation, execution, reports, evidence, failure, baselines, compare, cancel, cross-user 404s, malformed payloads, pages) |
 | Standalone CLI (`npm run verify`) on 7 example journeys | 5 passed, 2 failed for the intended reasons |
-| GitHub Actions workflows | Passed on GitHub on commit `adaa0b3`: [CI](https://github.com/Parrot-tries/tracezero/actions/runs/49972271209) and [Browser verification](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216) |
+| GitHub Actions workflows | CI passed on `38d60e0` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50728539696)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)) |
 | Deployment (Vercel / container host) | Configuration prepared; **not deployed** |
 
 ## GitHub Actions
@@ -368,7 +384,7 @@ jobs:
 - **Choosing journeys:** `journeys` is a comma-separated list of journey files. The default is the five passing demo journeys. Including `examples/journeys/expected-fail-*.json` makes the job fail on purpose and shows the failing step and screenshot in the artifacts.
 - **Artifacts:** `verify-artifacts/summary.json`, JSON and printable HTML reports under `reports/`, PNG screenshots under `evidence/`, plus `demo-server.log`. Downloaded as the `tracezero-verification-artifacts` artifact (retained 14 days).
 - **Interpreting failures:** open `summary.json` for status, error summary, passed/failed/skipped step counts and report paths; open the HTML report for the failed step, expected vs actual values, events and evidence links; the job fails when any selected journey does not pass.
-- **Enabling:** CI runs automatically on pushes to `main` and pull requests; browser verification is manual or reusable. No secrets are required. Both workflows passed on GitHub on commit `adaa0b3`.
+- **Enabling:** CI runs automatically on pushes to `main` and pull requests (latest success on `38d60e0`); browser verification is manual or reusable (last success on `adaa0b3`). No secrets are required.
 
 ## Deployment
 
