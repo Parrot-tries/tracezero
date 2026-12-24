@@ -2,10 +2,12 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '@tracezero/database';
 import { attachSessionCookie, createSessionForUser } from '@/server/auth';
 import { ApiError, handleRouteError, jsonOk, readJsonBody } from '@/server/http';
+import { applyRateLimitHeaders, enforceAuthRateLimit } from '@/server/rate-limit';
 import { registerSchema } from '@/server/schemas';
 
 export async function POST(request: Request) {
   try {
+    const rateLimit = await enforceAuthRateLimit(request, 'register');
     const body = await readJsonBody(request, registerSchema);
     const existing = await prisma.user.findUnique({ where: { email: body.email }, select: { id: true } });
     if (existing) throw new ApiError(409, 'EMAIL_IN_USE', 'An account with this email already exists.');
@@ -27,6 +29,7 @@ export async function POST(request: Request) {
     const session = await createSessionForUser(user.id);
     const response = jsonOk({ user }, 201);
     attachSessionCookie(response, session.token, session.maxAgeSeconds);
+    applyRateLimitHeaders(response, rateLimit);
     return response;
   } catch (error) {
     return handleRouteError(error, 'POST /api/auth/register');

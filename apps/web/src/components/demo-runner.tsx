@@ -41,10 +41,12 @@ export function DemoRunner({
   journeys,
   signedIn,
   workerOnline,
+  demoLoginEnabled = true,
 }: {
   journeys: DemoJourneyItem[];
   signedIn: boolean;
   workerOnline: boolean;
+  demoLoginEnabled?: boolean;
 }) {
   const router = useRouter();
   const { toast } = useToast();
@@ -177,9 +179,11 @@ export function DemoRunner({
           ) : null}
         </div>
         {!signedIn ? (
-          <Button variant="primary" size="lg" onClick={enterDemo} loading={signingIn} data-testid="demo-enter">
-            Enter the demo workspace
-          </Button>
+          demoLoginEnabled ? (
+            <Button variant="primary" size="lg" onClick={enterDemo} loading={signingIn} data-testid="demo-enter">
+              Enter the demo workspace
+            </Button>
+          ) : null
         ) : (
           <Button
             variant="primary"
@@ -210,7 +214,9 @@ export function DemoRunner({
 
       {!signedIn ? (
         <p className="text-sm text-muted">
-          Sign in first. The demo workspace uses the seeded demo account and never touches other accounts&apos; projects.
+          {demoLoginEnabled
+            ? "Sign in first. The demo workspace uses the seeded demo account and never touches other accounts' projects."
+            : 'Demo sign-in is disabled on this deployment. Sign in with a local account that owns a project, or enable TRACEZERO_ENABLE_DEMO_LOGIN for a local demo.'}
         </p>
       ) : null}
 

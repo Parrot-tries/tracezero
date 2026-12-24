@@ -37,7 +37,7 @@ A more detailed diagram of internal data flow is in [architecture.md](architectu
 
 | Component | Host | Required configuration |
 | --- | --- | --- |
-| `apps/web` | Vercel (root directory `apps/web`, `apps/web/vercel.json`) | `DATABASE_URL` (PostgreSQL), `NEXT_PUBLIC_APP_URL` (public HTTPS URL), `SESSION_SECRET`, `EVIDENCE_STORAGE=s3` + `S3_*`, `TRACEZERO_ALLOW_LOCAL_ORIGINS=false`, `TRACEZERO_ENABLE_DEMO_LOGIN=false` unless the demo account is wanted. |
+| `apps/web` | Vercel (root directory `apps/web`, `apps/web/vercel.json`) | `DATABASE_URL` (PostgreSQL), `NEXT_PUBLIC_APP_URL` (public HTTPS URL), `SESSION_SECRET`, `EVIDENCE_STORAGE=s3` + `S3_*`, `TRACEZERO_ALLOW_LOCAL_ORIGINS=false`, `TRACEZERO_ENABLE_DEMO_LOGIN=false` (or omit it; production defaults off), optional `TRACEZERO_AUTH_RATE_LIMIT_MAX` / `TRACEZERO_AUTH_RATE_LIMIT_WINDOW_MS`. |
 | `apps/worker` | Container host (Fly.io, Railway, Render, ECS, Kubernetes, a VM) using `apps/worker/Dockerfile` | `DATABASE_URL` (same database), `EVIDENCE_STORAGE=s3` + `S3_*`, `TRACEZERO_ALLOW_LOCAL_ORIGINS=false`, optional `WORKER_CONCURRENCY` (1–4), `WORKER_POLL_INTERVAL_MS`, `WORKER_HEARTBEAT_TTL_MS`, `TRACEZERO_NO_SANDBOX=true` (set in the Dockerfile), `WORKER_ID` if desired. `SESSION_SECRET` and `NEXT_PUBLIC_APP_URL` are not needed by the worker. |
 | Database | Managed PostgreSQL | Reachable from both Vercel and the worker. Requires switching the Prisma provider (below). |
 | Evidence storage | S3-compatible bucket (AWS S3, Cloudflare R2, MinIO, etc.) | Bucket + credentials with `PutObject`, `GetObject`, `DeleteObject`; optional `S3_ENDPOINT` and `S3_FORCE_PATH_STYLE=true` for non-AWS providers. |
@@ -105,10 +105,12 @@ The Dockerfile has **not been built** in this workspace (no Docker daemon was us
 ## Security settings in production
 
 - `TRACEZERO_ALLOW_LOCAL_ORIGINS=false`: loopback targets are rejected; keeping it `true` would let a project owner target loopback services on the worker host (though still only origins they explicitly allowlisted).
-- `TRACEZERO_ENABLE_DEMO_LOGIN=false` unless you want the seeded demo account reachable publicly.
+- `TRACEZERO_ENABLE_DEMO_LOGIN` is off in production when unset. Leave it unset or `false`; set `true` only when the seeded demo account should be publicly reachable and the demo password is acceptable for that audience.
+- Auth rate limiting is on by default: 20 attempts per client address and route (`login`, `register`, `demo-login`) per 5-minute fixed window. Tune with `TRACEZERO_AUTH_RATE_LIMIT_MAX` (1–10000) and `TRACEZERO_AUTH_RATE_LIMIT_WINDOW_MS` (1000–86400000). Counters live in the `AuthRateLimit` table, keys are SHA-256 hashes of scope plus address, and exhausted windows return `429` with `Retry-After` and `X-RateLimit-*` headers. The client address is read from the first `X-Forwarded-For` value or `X-Real-IP`; run behind Vercel or a reverse proxy that overwrites those headers so clients cannot spoof a new bucket per request.
 - Keep `NEXT_PUBLIC_APP_URL` as the public HTTPS origin so report links are correct.
 - Put the dashboard behind HTTPS; do not expose the worker to inbound traffic.
 - Rotate `S3_*` keys and database credentials outside the repository; never commit `.env`.
+- Run `npm run db:deploy` before starting a new release so the `AuthRateLimit` table exists. Existing installations created before this migration need the new migration applied.
 
 ## Health checks and observability
 
@@ -121,6 +123,7 @@ The Dockerfile has **not been built** in this workspace (no Docker daemon was us
 | Item | Status |
 | --- | --- |
 | Local mode (SQLite + local filesystem) | Verified end-to-end in this workspace: build, migrations, seed, worker, real Chromium runs, visual baseline/compare, HTTP smoke tests. |
+| Auth hardening | Demo login defaults off in production when unset; login, register and demo-login use a database-backed fixed-window rate limit covered by automated tests. |
 | Vercel dashboard deployment | Configuration prepared (`apps/web/vercel.json`, env list); not deployed or verified on Vercel. |
 | Worker container | Dockerfile prepared; not built or run in this workspace. |
 | PostgreSQL | Documented; provider switch and migrations not exercised. |

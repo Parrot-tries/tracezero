@@ -32,6 +32,7 @@
           <li><a href="#screenshots">Screenshots</a></li>
           <li><a href="#quick-start">Quick start</a></li>
           <li><a href="#docs">Docs</a></li>
+          <li><a href="#plans">Plans</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -61,6 +62,7 @@
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-secondary" href="https://github.com/Parrot-tries/tracezero/blob/main/README.md" rel="noopener">Read the README</a>
+            <a class="btn btn-secondary" href="#plans">Plans &amp; support</a>
           </div>
           <dl class="meta-strip">
             <div><dt>ENGINE</dt><dd>Playwright + Chromium</dd></div>
@@ -86,10 +88,10 @@
     <!-- Stats -->
     <div class="stats" aria-label="Project facts">
       <div class="wrap">
-        <div class="stat"><strong>60</strong><span>automated tests, including real Chromium runs</span></div>
+        <div class="stat"><strong>84</strong><span>automated tests in 11 files, including real Chromium runs</span></div>
         <div class="stat"><strong>15</strong><span>journey actions, validated by a strict schema</span></div>
         <div class="stat"><strong>5 + 2</strong><span>demo journeys: five pass, two fail on purpose</span></div>
-        <div class="stat"><strong>2 / 2</strong><span>GitHub Actions workflows passing</span></div>
+        <div class="stat"><strong>2 / 2</strong><span>CI and browser verification workflows passing</span></div>
       </div>
     </div>
 
@@ -286,7 +288,7 @@
             <tbody>
               <tr><td>TypeScript typecheck (all workspaces)</td><td><span class="ok">Passed</span></td></tr>
               <tr><td>ESLint (web, zero warnings)</td><td><span class="ok">Passed</span></td></tr>
-              <tr><td>Automated tests (unit, integration, real Chromium)</td><td><span class="ok">Passed</span> — 60 tests in 8 files</td></tr>
+              <tr><td>Automated tests (unit, integration, real Chromium)</td><td><span class="ok">Passed</span> — 84 tests in 11 files</td></tr>
               <tr><td>HTTP smoke test against production server, worker and demo store</td><td><span class="ok">Passed</span> — 79/79 checks</td></tr>
               <tr><td>CI workflow on GitHub</td><td><span class="ok">Passed</span> — <a href="https://github.com/Parrot-tries/tracezero/actions/runs/49973475966" rel="noopener">run 49973475966</a></td></tr>
               <tr><td>Browser verification workflow on GitHub</td><td><span class="ok">Passed</span> — <a href="https://github.com/Parrot-tries/tracezero/actions/runs/49972347216" rel="noopener">run 49972347216</a></td></tr>
@@ -472,13 +474,81 @@ npm run demo:run -- --all <span class="c"># + 2 intentional failures</span></pre
           <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/security-model.md" rel="noopener"><strong>Security model</strong><span>Threat model, URL policy and residual risks</span></a>
           <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/docs/deployment.md" rel="noopener"><strong>Deployment</strong><span>Vercel, worker container, PostgreSQL and S3</span></a>
           <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/KNOWN_ISSUES.md" rel="noopener"><strong>Known issues</strong><span>Real gaps and what is not verified</span></a>
+          <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/COMMERCIAL.md" rel="noopener"><strong>Commercial</strong><span>Launch, support plans, scope and terms</span></a>
           <a class="doc-link reveal" href="https://github.com/Parrot-tries/tracezero/blob/main/CONTRIBUTING.md" rel="noopener"><strong>Contributing</strong><span>Development workflow and pull request rules</span></a>
         </div>
       </div>
     </section>
 
+    <!-- Plans -->
+    <section class="section" id="plans">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Plans &amp; support</p>
+          <h2>Run it free. Hire help when the stakes are higher.</h2>
+          <p class="section-intro">TRACEZERO is MIT-licensed, so the code is yours to run. Paid plans cover deployment, handover and ongoing maintainer support for teams that want it live without spending a sprint on infrastructure.</p>
+        </div>
+        <div class="plan-grid">
+          <article class="plan reveal">
+            <div class="plan-head">
+              <p class="plan-name">Community</p>
+              <p class="plan-price">$0</p>
+              <p class="plan-meta">Open source · MIT · self-hosted</p>
+            </div>
+            <ul class="plan-list">
+              <li>Full dashboard, API, worker, engine and CLI</li>
+              <li>All 15 journey actions and visual baselines</li>
+              <li>Reusable GitHub Actions workflow</li>
+              <li>Documentation, example journeys and issue tracker</li>
+              <li>Run locally or on your own infrastructure</li>
+            </ul>
+            <div class="plan-action">
+              <a class="btn btn-secondary" href="https://github.com/Parrot-tries/tracezero" rel="noopener">Get the source</a>
+            </div>
+          </article>
+
+          <article class="plan plan-featured reveal">
+            <div class="plan-head">
+              <p class="plan-name">Commercial launch <span class="plan-tag">Deployment + handover</span></p>
+              <p class="plan-price">$490 <span>one-time</span></p>
+              <p class="plan-meta">For one team and one product to verify</p>
+            </div>
+            <ul class="plan-list">
+              <li>Dashboard, API and Chromium worker deployed on your accounts</li>
+              <li>Environment hardening: demo login off, auth limits, secure cookies, health checks</li>
+              <li>Database and evidence-storage wiring for the agreed topology</li>
+              <li>Two real journeys run and verified after deployment</li>
+              <li>Written handover runbook and 30 days of email support</li>
+            </ul>
+            <div class="plan-action">
+              <a class="btn btn-primary" href="mailto:sugatbhattarai15@gmail.com?subject=TRACEZERO%20commercial%20launch">Start a launch</a>
+            </div>
+          </article>
+
+          <article class="plan reveal">
+            <div class="plan-head">
+              <p class="plan-name">Maintainer support</p>
+              <p class="plan-price">$149 <span>/ month</span></p>
+              <p class="plan-meta">For teams already running TRACEZERO</p>
+            </div>
+            <ul class="plan-list">
+              <li>Priority email replies within two business days</li>
+              <li>Upgrade and dependency reviews before you apply them</li>
+              <li>Regression triage from failed execution reports</li>
+              <li>Two new journey definitions per month</li>
+              <li>Cancel any month; invoiced by email</li>
+            </ul>
+            <div class="plan-action">
+              <a class="btn btn-secondary" href="mailto:sugatbhattarai15@gmail.com?subject=TRACEZERO%20maintainer%20support">Ask about support</a>
+            </div>
+          </article>
+        </div>
+        <p class="plan-note reveal">Prices are in USD. The source stays MIT under every plan; paid work does not add license gates or seat checks. Launch and support are invoiced by email, this site does not take card payments, and cloud provider bills are separate. Scope, exclusions and current verification status are in <a href="https://github.com/Parrot-tries/tracezero/blob/main/COMMERCIAL.md" rel="noopener">COMMERCIAL.md</a>.</p>
+      </div>
+    </section>
+
     <!-- CTA -->
-    <section class="section" id="get-started">
+    <section class="section section-alt" id="get-started">
       <div class="wrap">
         <div class="cta reveal">
           <div>
@@ -502,6 +572,7 @@ npm run demo:run -- --all <span class="c"># + 2 intentional failures</span></pre
         <ul class="footer-links">
           <li><a href="https://github.com/Parrot-tries/tracezero" rel="noopener">GitHub</a></li>
           <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/README.md" rel="noopener">README</a></li>
+          <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/COMMERCIAL.md" rel="noopener">Commercial</a></li>
           <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/SECURITY.md" rel="noopener">Security</a></li>
           <li><a href="https://github.com/Parrot-tries/tracezero/actions" rel="noopener">Actions</a></li>
           <li><a href="https://github.com/Parrot-tries/tracezero/blob/main/LICENSE" rel="noopener">License</a></li>

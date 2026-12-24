@@ -6,13 +6,15 @@ export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
   readonly details?: unknown;
+  readonly headers?: Record<string, string>;
 
-  constructor(status: number, code: string, message: string, details?: unknown) {
+  constructor(status: number, code: string, message: string, details?: unknown, headers?: Record<string, string>) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
     this.details = details;
+    this.headers = headers;
   }
 }
 
@@ -21,10 +23,10 @@ export function jsonOk<T>(data: T, status = 200, headers?: Record<string, string
   return response;
 }
 
-export function jsonError(code: string, message: string, status: number, details?: unknown): NextResponse {
+export function jsonError(code: string, message: string, status: number, details?: unknown, headers?: Record<string, string>): NextResponse {
   return NextResponse.json(
     { error: { code, message, ...(details === undefined ? {} : { details }) } },
-    { status },
+    { status, headers },
   );
 }
 
@@ -34,7 +36,7 @@ export function jsonError(code: string, message: string, status: number, details
  */
 export function handleRouteError(error: unknown, context: string): NextResponse {
   if (error instanceof ApiError) {
-    return jsonError(error.code, error.message, error.status, error.details);
+    return jsonError(error.code, error.message, error.status, error.details, error.headers);
   }
   console.error(`[api] ${context} failed:`, error instanceof Error ? error.stack ?? error.message : error);
   const message =

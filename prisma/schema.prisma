@@ -224,3 +224,14 @@ model WorkerHeartbeat {
   currentExecutionId String?
   version            String?
 }
+
+// Fixed-window auth throttling state. Keys are SHA-256 hashes of scope + client
+// address, so raw IP addresses are never stored.
+model AuthRateLimit {
+  key         String   @id
+  windowStart DateTime
+  hits        Int      @default(0)
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+}

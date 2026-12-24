@@ -110,7 +110,16 @@ export function PublicFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© 2026 TRACEZERO. MIT licensed.</p>
-          <p>Built for developers who need proof, not promises.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://github.com/Parrot-tries/tracezero/blob/main/COMMERCIAL.md"
+              className="hover:text-fg"
+              rel="noopener"
+            >
+              Commercial support
+            </a>
+            <span>Built for developers who need proof, not promises.</span>
+          </div>
         </div>
       </div>
     </footer>

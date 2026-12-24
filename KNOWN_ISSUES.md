@@ -14,9 +14,10 @@ Verified on GitHub: `ci.yml` and `browser-verification.yml` both passed on commi
 ## Functional limitations
 
 - **Chromium only.** The browser enum accepts `chromium`; Firefox/WebKit are not supported.
-- **No rate limiting, account lockout or CAPTCHA** on register/login/demo-login; no email verification, password reset, profile editing or account deletion UI.
+- **No rate limiting, account lockout or CAPTCHA** on register/login/demo-login; a database-backed fixed-window limit exists on all three routes (20 attempts per 5 minutes per client address and route by default), but there is no account lockout, CAPTCHA, email verification, password reset, profile editing or account deletion UI. A distributed attacker using many addresses is not stopped by the per-address window.
+- **Client address trust.** The auth limiter keys on the first `X-Forwarded-For` value or `X-Real-IP`. Hosted platforms overwrite these headers; a direct internet-facing Node server without a trusted proxy could let a client spoof them and bypass the limit. Terminate TLS at a proxy that sets these headers.
 - **No teams or sharing.** Every resource has a single owner (the user who created it). There are no roles, organisations, or machine API tokens. The CI verifier is a standalone CLI without database access, not an API-token client.
-- **Demo login** signs in to the seeded demo account and can be disabled with `TRACEZERO_ENABLE_DEMO_LOGIN=false`. The demo account is shared by everyone who uses the same instance; it is meant for local evaluation.
+- **Demo login** signs in to the seeded demo account. It is off by default in production when `TRACEZERO_ENABLE_DEMO_LOGIN` is unset; setting it to `true` turns it on explicitly. The demo account is shared by everyone who uses the same instance; it is meant for local evaluation.
 - **Baseline management is minimal.** Approving a new baseline deactivates the previous one for that step; there is no UI to re-activate an old baseline or delete baseline history in bulk, and no annotation beyond a free-text label set via API (`label` field on POST baselines; the report UI does not ask for it).
 - **Visual comparison is exact pixel comparison** with optional colour tolerance and mask rectangles in project settings. It is not semantic and can be noisy for dynamic content (clocks, carousels, ads, animations, fonts). Mask regions must be configured via project settings (no drawing UI).
 - **Mask/region coordinates** apply to the normalised (larger-canvas) image. Images with different dimensions are padded; padded pixels count as changed.
@@ -40,4 +41,4 @@ Verified on GitHub: `ci.yml` and `browser-verification.yml` both passed on commi
 
 ## Residual security considerations
 
-See `docs/security-model.md`. Key residuals: DNS is re-resolved per request rather than pinning the socket IP (small TOCTOU window); the origin allowlist is per origin, not per path; no CSRF token beyond SameSite=Lax + JSON-only bodies; no rate limiting; Chromium runs with `--no-sandbox` in containers when `TRACEZERO_NO_SANDBOX=true`; screenshots may contain sensitive data visible in the tested application.
+See `docs/security-model.md`. Key residuals: DNS is re-resolved per request rather than pinning the socket IP (small TOCTOU window); the origin allowlist is per origin, not per path; no CSRF token beyond SameSite=Lax + JSON-only bodies; auth rate limiting trusts proxy-supplied client-address headers and is per address, not per account; Chromium runs with `--no-sandbox` in containers when `TRACEZERO_NO_SANDBOX=true`; screenshots may contain sensitive data visible in the tested application.

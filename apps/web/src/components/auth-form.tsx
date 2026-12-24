@@ -10,7 +10,7 @@ import { useToast } from './toast';
 
 type Mode = 'login' | 'register';
 
-export function AuthForm({ mode }: { mode: Mode }) {
+export function AuthForm({ mode, demoLoginEnabled = true }: { mode: Mode; demoLoginEnabled?: boolean }) {
   const router = useRouter();
   const { toast } = useToast();
   const [name, setName] = useState('');
@@ -149,20 +149,28 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </Button>
         </form>
 
-        <div className="my-6 flex items-center gap-3 text-xs text-muted">
-          <span className="h-px flex-1 bg-line" />
-          or
-          <span className="h-px flex-1 bg-line" />
-        </div>
+        {demoLoginEnabled ? (
+          <>
+            <div className="my-6 flex items-center gap-3 text-xs text-muted">
+              <span className="h-px flex-1 bg-line" />
+              or
+              <span className="h-px flex-1 bg-line" />
+            </div>
 
-        <Button variant="secondary" size="lg" className="w-full" onClick={demoLogin} loading={demoLoading} data-testid="demo-login-button">
-          <Sparkles aria-hidden="true" className="h-4 w-4 text-accent" />
-          Enter the demo workspace
-        </Button>
-        <p className="mt-2 text-xs text-muted">
-          Seeded demo account: <span className="font-mono">demo@tracezero.dev</span> / <span className="font-mono">tracezero-demo</span>. It only owns demo
-          data.
-        </p>
+            <Button variant="secondary" size="lg" className="w-full" onClick={demoLogin} loading={demoLoading} data-testid="demo-login-button">
+              <Sparkles aria-hidden="true" className="h-4 w-4 text-accent" />
+              Enter the demo workspace
+            </Button>
+            <p className="mt-2 text-xs text-muted">
+              Seeded demo account: <span className="font-mono">demo@tracezero.dev</span> / <span className="font-mono">tracezero-demo</span>. It only owns demo
+              data.
+            </p>
+          </>
+        ) : (
+          <p className="mt-6 rounded-md border border-line bg-bg px-3 py-2 text-xs text-muted" data-testid="demo-login-disabled">
+            Demo sign-in is disabled on this deployment. Use a local account instead.
+          </p>
+        )}
       </div>
 
       <p className="mt-5 text-center text-sm text-muted">

@@ -308,7 +308,7 @@ GET    /api/search?q=                     GET /api/health`}</Code>
               <li>The S3 storage adapter is implemented but local development uses the filesystem adapter. The PostgreSQL switch requires running migrations against your own PostgreSQL instance.</li>
               <li>Visual comparisons are pixel counts. Anti-aliasing and dynamic content can cause differences; use mask regions and thresholds.</li>
               <li>Retries apply only to non-assertion actions. There is no per-step parallel execution; steps always run in order.</li>
-              <li>Demo login (<code className="font-mono">/api/auth/demo-login</code>) signs in to the seeded demo account; disable it in production with <code className="font-mono">TRACEZERO_ENABLE_DEMO_LOGIN=false</code>.</li>
+              <li>Demo login (<code className="font-mono">/api/auth/demo-login</code>) signs in to the seeded demo account. It is off by default in production; set <code className="font-mono">TRACEZERO_ENABLE_DEMO_LOGIN=true</code> only when a public demo should be reachable. Auth endpoints are rate limited per client address; see <code className="font-mono">docs/deployment.md</code>.</li>
               <li>No password reset or email verification. Accounts are local to the instance.</li>
             </ul>
             <p>

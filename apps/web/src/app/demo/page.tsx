@@ -6,6 +6,7 @@ import { DemoRunner, type DemoJourneyItem } from '@/components/demo-runner';
 import { PublicFooter, PublicNav } from '@/components/public-nav';
 import { DemoBadge, IntentionalFailureBadge, StatusBadge } from '@/components/status-badge';
 import { getCurrentUser } from '@/server/auth';
+import { isDemoLoginEnabled } from '@/server/features';
 import { getWorkerStatus } from '@/server/queries';
 import { formatDuration } from '@/lib/utils';
 
@@ -92,7 +93,7 @@ export default async function DemoPage() {
                   <DemoBadge />
                   <span className="font-mono text-[11px] text-muted">{project.baseUrl}</span>
                 </div>
-                <DemoRunner journeys={journeys} signedIn={Boolean(user)} workerOnline={worker.online} />
+                <DemoRunner journeys={journeys} signedIn={Boolean(user)} workerOnline={worker.online} demoLoginEnabled={isDemoLoginEnabled()} />
               </div>
 
               <aside className="space-y-4">

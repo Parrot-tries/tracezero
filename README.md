@@ -10,7 +10,7 @@
 [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[Live site](https://parrot-tries.github.io/tracezero/) · [Portfolio case study](https://parrot-tries.github.io/#project-tracezero) · [Quick start](#quick-start-local-mode-no-cloud-credentials) · [Docs](#documentation)
+[Live site](https://parrot-tries.github.io/tracezero/) · [Commercial support](COMMERCIAL.md) · [Portfolio case study](https://parrot-tries.github.io/#project-tracezero) · [Quick start](#quick-start-local-mode-no-cloud-credentials) · [Docs](#documentation)
 
 TRACEZERO is an evidence-first browser journey verification platform. You define a user journey as a versioned JSON document, a real Node.js worker drives Chromium through it, and TRACEZERO stores the proof: step results, expected vs actual values, screenshots, browser console events, failed network requests, pixel comparisons against approved baselines, and downloadable reports.
 
@@ -47,7 +47,7 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 - [What is in the box](#what-is-in-the-box) · [The problem](#the-problem) · [Main features](#main-features) · [Architecture](#architecture)
 - [Prerequisites](#prerequisites) · [Quick start](#quick-start-local-mode-no-cloud-credentials) · [Creating and running a journey](#creating-and-running-a-journey) · [Visual regression workflow](#visual-regression-workflow)
 - [Guided demo](#guided-demo) · [Execution states and failure categories](#execution-states-and-failure-categories) · [Tests and quality checks](#tests-and-quality-checks) · [GitHub Actions](#github-actions)
-- [Deployment](#deployment) · [Security considerations](#security-considerations) · [Known limitations](#known-limitations) · [Roadmap](#roadmap) · [Documentation](#documentation) · [License](#license)
+- [Deployment](#deployment) · [Commercial support](#commercial-support) · [Security considerations](#security-considerations) · [Known limitations](#known-limitations) · [Roadmap](#roadmap) · [Documentation](#documentation) · [License](#license)
 
 ## What is in the box
 
@@ -126,7 +126,9 @@ All variables are read from the repository root `.env` (loaded by `apps/web/next
 | `TRACEZERO_WORKER_MAX_CONSOLE_EVENTS`, `TRACEZERO_WORKER_MAX_NETWORK_EVENTS` | `500` | worker | Per-execution caps on stored console and network rows (0–5000; invalid values fall back to 500). Events over the cap are dropped and the number dropped is logged once. |
 | `TRACEZERO_VERIFY_MAX_CONSOLE_EVENTS`, `TRACEZERO_VERIFY_MAX_NETWORK_EVENTS` | `500` | verify CLI | Per-journey caps on console and network events kept in `npm run verify` reports (0–5000). |
 | `DEMO_APP_URL` | `http://localhost:3001` | tooling/scripts | Sample store URL. |
-| `TRACEZERO_ENABLE_DEMO_LOGIN` | `true` | web | Enables `POST /api/auth/demo-login` for the seeded demo account. Disable in production if not wanted. |
+| `TRACEZERO_ENABLE_DEMO_LOGIN` | on in development/test; off in production when unset | web | Enables `POST /api/auth/demo-login` for the seeded demo account. Set `true` only when a public demo is wanted. `.env.example` keeps it `true` for the local production-build quick start. |
+| `TRACEZERO_AUTH_RATE_LIMIT_MAX` | `20` | web | Maximum attempts per client address and auth route inside the window (1–10000). Applies to login, register and demo-login. |
+| `TRACEZERO_AUTH_RATE_LIMIT_WINDOW_MS` | `300000` | web | Fixed rate-limit window in milliseconds (1000–86400000). |
 | `TRACEZERO_NO_SANDBOX` | unset | worker (containers) | Adds `--no-sandbox` to Chromium (used by the worker Dockerfile). |
 | `TRACEZERO_DISABLE_GPU` | unset | worker | GPU is disabled by default; set to `false` to keep it. |
 
@@ -345,6 +347,7 @@ npm run build        # production builds of demo store and web dashboard
 - `packages/execution-engine/src/storage.test.ts` — key sanitisation and local storage traversal safety.
 - `packages/execution-engine/src/engine.test.ts` — **real Chromium** against a local fixture: passing form flow with evidence/console/network capture, assertion failure, missing element, origin block before navigation, cancellation, global timeout.
 - `apps/web/src/server/server.test.ts` — database-backed ownership isolation (404 cross-user), execution history filters, report building/escaping, baseline matching, changed baseline detection, replace semantics, skipping steps without a baseline.
+- `apps/web/src/server/commercial.test.ts` — demo-login production default, explicit demo-login overrides, auth rate-limit bounds, client-address extraction, per-scope hashed counters, window reset, 429 headers and the real login route threshold.
 
 ### Latest verification results
 
@@ -354,7 +357,7 @@ npm run build        # production builds of demo store and web dashboard
 | `npm run lint` | Passed |
 | `npm run build -w @tracezero/web` | Passed (Next.js 15.5.31 production build) |
 | `npm run build -w @tracezero/demo` | Passed |
-| `npm test` | Passed — 60 tests in 8 files (unit, integration, real Chromium) |
+| `npm test` | Passed — 84 tests in 11 files (unit, integration, real Chromium) |
 | HTTP smoke test against production web server + worker + demo store | 79/79 checks passed (auth, projects, validation, execution, reports, evidence, failure, baselines, compare, cancel, cross-user 404s, malformed payloads, pages) |
 | Standalone CLI (`npm run verify`) on 7 example journeys | 5 passed, 2 failed for the intended reasons |
 | GitHub Actions workflows | CI passed on `38d60e0` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50728539696)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)); landing page deploy last passed on `09aea01` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50060633357)) |
@@ -401,16 +404,29 @@ The architecture separates three pieces; Vercel cannot host a persistent Playwri
 
 The full diagram, required environment variables per component and step-by-step instructions are in [docs/deployment.md](docs/deployment.md). No full-stack public deployment was performed from this workspace, and no cloud credentials are configured. The static landing page in `site/` is published separately by `.github/workflows/pages.yml`.
 
+## Commercial support
+
+TRACEZERO is MIT-licensed and free to self-host. For teams that want a working deployment or ongoing maintainer help, paid services are listed in [COMMERCIAL.md](COMMERCIAL.md):
+
+| Plan | Price | Scope |
+| --- | --- | --- |
+| Community | $0 | Full MIT source, self-hosted, public issues |
+| Commercial launch | $490 one-time | Dashboard, API and Chromium worker deployment on your accounts, environment hardening, two-journey smoke verification, handover notes, 30 days of email support |
+| Maintainer support | $149/month | Priority email support, upgrade reviews, regression triage and two new journey definitions per month |
+
+Paid plans are invoiced by email and do not change the MIT license. See [COMMERCIAL.md](COMMERCIAL.md) for scope, exclusions, the current verification status and how to start.
+
 ## Security considerations
 
 - Passwords are hashed with bcrypt; session tokens are random 256-bit values stored only as SHA-256 hashes; cookies are `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
+- Login, register and demo-login are rate limited per client address and route with a database-backed fixed window (default 20 attempts per 5 minutes). Exhausted windows return `429` with `Retry-After` and `X-RateLimit-*` headers. Keys are SHA-256 hashes of scope plus client address; raw IPs are not stored. The client address comes from the first `X-Forwarded-For` value or `X-Real-IP`, so deploy behind a trusted proxy that overwrites those headers.
 - Every project/journey/execution/evidence/baseline lookup is scoped to the session user; other users receive 404. Evidence and report routes enforce the same rule.
 - Request bodies are JSON-validated with Zod and capped at 256 KB. Unexpected errors return a generic message in production.
 - Browser navigation is restricted to the project's explicit origin allowlist. Every request in the browser context passes through the URL policy: loopback only for allowlisted origins when enabled, private/link-local/metadata/multicast/reserved ranges rejected, `http`/`https` only, no embedded credentials, DNS resolved and all answers classified (mixed public/private answers are rejected).
 - Journeys cannot execute JavaScript; only the 15 supported actions run, and steps are strict objects.
 - Service workers are blocked in the execution context. Request headers, bodies, cookies and authorization values are not persisted. Stored images are served with `X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; sandbox` and `Content-Disposition` where appropriate.
 - HTML reports escape every dynamic value and contain no scripts.
-- Demo login is a convenience for the seeded demo account and can be disabled with `TRACEZERO_ENABLE_DEMO_LOGIN=false`.
+- Demo login is a convenience for the seeded demo account. It is off by default in production when `TRACEZERO_ENABLE_DEMO_LOGIN` is unset; set it to `true` only when a public demo is wanted, or `false` to force it off.
 
 Threat model, residual risks and non-goals: [SECURITY.md](SECURITY.md) and [docs/security-model.md](docs/security-model.md).
 
@@ -420,7 +436,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 
 - SQLite is the active Prisma provider; PostgreSQL support is documented but the provider switch and its migrations have not been exercised here.
 - No public deployment of the full-stack product; Vercel and container configurations are prepared but unverified on the real services. Only the static landing page in `site/` is hosted, on GitHub Pages.
-- SQLite writes are serialised; the queue is database-backed and intended for modest concurrency. No rate limiting on auth endpoints. No password reset, email verification or profile editing.
+- SQLite writes are serialised; the queue is database-backed and intended for modest concurrency. Auth routes have a per-address fixed-window rate limit, but no account lockout, CAPTCHA, email verification, password reset or profile editing. Auth rate-limit state lives in the database, so multiple web instances share counters; clearing expired rows happens opportunistically when a new window opens.
 - Visual comparison is exact pixel comparison after optional masking; dynamic content needs masks. Only Chromium is supported.
 - Single-user ownership model; no teams, roles or sharing. Baselines have no UI to re-activate an older inactive baseline (re-approve a screenshot instead).
 - Screenshots are captured as PNG; evidence is stored per screenshot. Retention is manual via `npm run cleanup` (no background scheduler); deleting a project or journey still removes its rows and files through the API.
@@ -439,6 +455,7 @@ See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 
 - [docs/architecture.md](docs/architecture.md)
 - [docs/deployment.md](docs/deployment.md)
+- [COMMERCIAL.md](COMMERCIAL.md)
 - [docs/journey-format.md](docs/journey-format.md)
 - [docs/execution-engine.md](docs/execution-engine.md)
 - [docs/security-model.md](docs/security-model.md)

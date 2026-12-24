@@ -5,6 +5,7 @@ import { Activity, BookOpen, ShieldCheck, UserRound } from 'lucide-react';
 import { PageShell } from '@/components/page-shell';
 import { DemoBadge } from '@/components/status-badge';
 import { getCurrentUser } from '@/server/auth';
+import { isDemoLoginEnabled } from '@/server/features';
 import { getWorkerStatus, listProjectsForUser } from '@/server/queries';
 import { formatRelative } from '@/lib/utils';
 
@@ -16,7 +17,7 @@ export default async function SettingsPage() {
   if (!user) redirect('/login');
   const [projects, worker] = await Promise.all([listProjectsForUser(user.id), getWorkerStatus()]);
   const shellProjects = projects.map((project) => ({ id: project.id, name: project.name, isDemo: project.isDemo }));
-  const demoLoginEnabled = process.env.TRACEZERO_ENABLE_DEMO_LOGIN !== 'false';
+  const demoLoginEnabled = isDemoLoginEnabled();
   const allowLocal = process.env.TRACEZERO_ALLOW_LOCAL_ORIGINS !== 'false';
   const storageDriver = (process.env.EVIDENCE_STORAGE ?? 'local').toLowerCase() === 's3' ? 's3' : 'local';
 
