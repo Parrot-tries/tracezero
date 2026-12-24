@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/Parrot-tries/tracezero/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/tracezero/actions/workflows/ci.yml)
 [![Browser verification](https://github.com/Parrot-tries/tracezero/actions/workflows/browser-verification.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/tracezero/actions/workflows/browser-verification.yml)
+[![Deploy landing page](https://github.com/Parrot-tries/tracezero/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/tracezero/actions/workflows/pages.yml)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org)
 [![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](https://www.typescriptlang.org)
 [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933)](https://nodejs.org)
@@ -15,7 +16,7 @@ TRACEZERO is an evidence-first browser journey verification platform. You define
 
 A passing unit test does not prove that an application works for its users. TRACEZERO checks the things users actually hit: broken navigation, failed clicks and form fills, missing elements, wrong page state, failed assertions, console errors, failed network requests, unexpected visual changes and broken checkout flows.
 
-> **Project status:** this repository contains a working local product: web dashboard, API, worker, execution engine, demo store, tests, CLI verifier and documentation. The CI and browser verification workflows pass on GitHub (see [GitHub Actions](#github-actions)). It has **not** been deployed to Vercel or any public host; deployment configuration is prepared but not verified on the real services (see [Deployment](#deployment) and [Known limitations](#known-limitations)).
+> **Project status:** this repository contains a working local product: web dashboard, API, worker, execution engine, demo store, tests, CLI verifier and documentation. The static landing page in `site/` is live on GitHub Pages at <https://parrot-tries.github.io/tracezero/>. The full-stack product (dashboard, API, worker and demo store) runs locally only: it has **not** been deployed to Vercel or any public host, and the deployment configuration is prepared but not verified on the real services (see [Deployment](#deployment) and [Known limitations](#known-limitations)).
 
 ![TRACEZERO landing page](docs/screenshots/01-landing.png)
 
@@ -65,6 +66,80 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 ## The problem
 
 Unit tests and component tests call functions; users click, type, wait and expect the page to answer. Between a component and a checkout confirmation there are selectors, routes, client state, network requests and layout. Failures there are often discovered by users. TRACEZERO exists to make those failures visible, reproducible and provable before release.
+
+## Prerequisites
+
+- Node.js 20 or newer (tested with Node 26 locally; CI uses Node 22)
+- npm 10 or newer (the repository uses npm workspaces; `package.json` lists approved install scripts for Prisma and esbuild under `allowScripts` for npm 11)
+- No cloud accounts, paid APIs or AI services are required for local mode
+
+## Quick start (local mode, no cloud credentials)
+
+```bash
+# 1. Install dependencies (from the repository root)
+npm install
+npx prisma generate
+
+# 2. Create your environment file and set a session secret
+cp .env.example .env
+# edit SESSION_SECRET in .env (any long random string)
+
+# 3. Create the SQLite database and seed the demo workspace
+npm run db:migrate
+npm run db:seed
+
+# 4. Build and start the demo store (port 3001)
+npm run build:demo
+npm run start:demo
+
+# 5. Start the browser execution worker (in a second terminal)
+npm run worker
+
+# 6. Build and start the dashboard (in a third terminal, port 3000)
+npm run build:web
+npm run start:web
+```
+
+Open <http://localhost:3000/demo> and click **Enter the demo workspace**, or sign in with the seeded demo account:
+
+- Email: `demo@tracezero.dev`
+- Password: `tracezero-demo`
+
+For development with hot reload use `npm run dev:web`, `npm run dev:demo` and `npm run dev:worker` instead of the build/start commands. The worker processes one queued execution at a time by default (`WORKER_CONCURRENCY`).
+
+### Environment setup
+
+All variables are read from the repository root `.env` (loaded by `apps/web/next.config.ts` and `apps/worker/src/env.ts`). `.env` is git-ignored; `.env.example` is the template.
+
+| Variable | Default | Used by | Purpose |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | `file:../var/tracezero.db` | web, worker, Prisma | Database connection. Relative SQLite paths resolve from `prisma/`. |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | web | Public dashboard URL; used in report links and shown in settings. |
+| `SESSION_SECRET` | — | web | Non-secret helper value; session tokens are random and stored SHA-256-hashed in the database. Set a long random value regardless. |
+| `TRACEZERO_ALLOW_LOCAL_ORIGINS` | `true` | web, worker | Allow loopback destinations only for explicitly allowlisted origins. Set `false` in production. |
+| `EVIDENCE_STORAGE` | `local` | web, worker | `local` filesystem storage or `s3`. |
+| `EVIDENCE_LOCAL_DIR` | `./var/evidence` | web, worker | Local evidence directory (relative to repo root). |
+| `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE`, `S3_PREFIX` | — | web, worker | S3-compatible object storage settings when `EVIDENCE_STORAGE=s3`. |
+| `WORKER_POLL_INTERVAL_MS` | `1000` | worker | Queue poll interval. |
+| `WORKER_CONCURRENCY` | `1` | worker | Number of executions the worker processes at once. |
+| `WORKER_HEARTBEAT_TTL_MS` | `15000` | web, worker | A worker is shown offline when no heartbeat arrived within this window. |
+| `TRACEZERO_WORKER_MAX_CONSOLE_EVENTS`, `TRACEZERO_WORKER_MAX_NETWORK_EVENTS` | `500` | worker | Per-execution caps on stored console and network rows (0–5000; invalid values fall back to 500). Events over the cap are dropped and the number dropped is logged once. |
+| `TRACEZERO_VERIFY_MAX_CONSOLE_EVENTS`, `TRACEZERO_VERIFY_MAX_NETWORK_EVENTS` | `500` | verify CLI | Per-journey caps on console and network events kept in `npm run verify` reports (0–5000). |
+| `DEMO_APP_URL` | `http://localhost:3001` | tooling/scripts | Sample store URL. |
+| `TRACEZERO_ENABLE_DEMO_LOGIN` | `true` | web | Enables `POST /api/auth/demo-login` for the seeded demo account. Disable in production if not wanted. |
+| `TRACEZERO_NO_SANDBOX` | unset | worker (containers) | Adds `--no-sandbox` to Chromium (used by the worker Dockerfile). |
+| `TRACEZERO_DISABLE_GPU` | unset | worker | GPU is disabled by default; set to `false` to keep it. |
+
+### Database migration and seed
+
+```bash
+npm run db:migrate    # prisma migrate dev (creates/applies migrations)
+npm run db:deploy     # prisma migrate deploy (CI/production)
+npm run db:seed       # demo user, demo project, demo settings, 7 journeys
+npm run db:reset      # prisma migrate reset --force (destructive)
+```
+
+The seed creates the user `demo@tracezero.dev` (password `tracezero-demo`), the demo project **Fieldwork Supply (Demo Store)** at `http://localhost:3001` with its execution settings, and the 7 example journeys (intentional failures are marked with `isIntentionalFailure`).
 
 ## Main features
 
@@ -143,80 +218,6 @@ site/                  static landing page published to GitHub Pages
 ### Tech stack
 
 Next.js 15.5 (App Router) · React 19 · TypeScript 5.9 (strict) · Tailwind CSS v4 · shadcn-style components with Radix primitives where needed · Lucide icons · Framer Motion · Zod 4 · Prisma 6 · SQLite (local) / PostgreSQL-compatible schema · Playwright 1.66 + Chromium · pngjs · Vitest 3 · bcryptjs · AWS SDK v3 S3 client.
-
-## Prerequisites
-
-- Node.js 20 or newer (tested with Node 26 locally; CI uses Node 22)
-- npm 10 or newer (the repository uses npm workspaces; `package.json` lists approved install scripts for Prisma and esbuild under `allowScripts` for npm 11)
-- No cloud accounts, paid APIs or AI services are required for local mode
-
-## Quick start (local mode, no cloud credentials)
-
-```bash
-# 1. Install dependencies (from the repository root)
-npm install
-npx prisma generate
-
-# 2. Create your environment file and set a session secret
-cp .env.example .env
-# edit SESSION_SECRET in .env (any long random string)
-
-# 3. Create the SQLite database and seed the demo workspace
-npm run db:migrate
-npm run db:seed
-
-# 4. Build and start the demo store (port 3001)
-npm run build:demo
-npm run start:demo
-
-# 5. Start the browser execution worker (in a second terminal)
-npm run worker
-
-# 6. Build and start the dashboard (in a third terminal, port 3000)
-npm run build:web
-npm run start:web
-```
-
-Open <http://localhost:3000/demo> and click **Enter the demo workspace**, or sign in with the seeded demo account:
-
-- Email: `demo@tracezero.dev`
-- Password: `tracezero-demo`
-
-For development with hot reload use `npm run dev:web`, `npm run dev:demo` and `npm run dev:worker` instead of the build/start commands. The worker processes one queued execution at a time by default (`WORKER_CONCURRENCY`).
-
-### Environment setup
-
-All variables are read from the repository root `.env` (loaded by `apps/web/next.config.ts` and `apps/worker/src/env.ts`). `.env` is git-ignored; `.env.example` is the template.
-
-| Variable | Default | Used by | Purpose |
-| --- | --- | --- | --- |
-| `DATABASE_URL` | `file:../var/tracezero.db` | web, worker, Prisma | Database connection. Relative SQLite paths resolve from `prisma/`. |
-| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | web | Public dashboard URL; used in report links and shown in settings. |
-| `SESSION_SECRET` | — | web | Non-secret helper value; session tokens are random and stored SHA-256-hashed in the database. Set a long random value regardless. |
-| `TRACEZERO_ALLOW_LOCAL_ORIGINS` | `true` | web, worker | Allow loopback destinations only for explicitly allowlisted origins. Set `false` in production. |
-| `EVIDENCE_STORAGE` | `local` | web, worker | `local` filesystem storage or `s3`. |
-| `EVIDENCE_LOCAL_DIR` | `./var/evidence` | web, worker | Local evidence directory (relative to repo root). |
-| `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE`, `S3_PREFIX` | — | web, worker | S3-compatible object storage settings when `EVIDENCE_STORAGE=s3`. |
-| `WORKER_POLL_INTERVAL_MS` | `1000` | worker | Queue poll interval. |
-| `WORKER_CONCURRENCY` | `1` | worker | Number of executions the worker processes at once. |
-| `WORKER_HEARTBEAT_TTL_MS` | `15000` | web, worker | A worker is shown offline when no heartbeat arrived within this window. |
-| `TRACEZERO_WORKER_MAX_CONSOLE_EVENTS`, `TRACEZERO_WORKER_MAX_NETWORK_EVENTS` | `500` | worker | Per-execution caps on stored console and network rows (0–5000; invalid values fall back to 500). Events over the cap are dropped and the number dropped is logged once. |
-| `TRACEZERO_VERIFY_MAX_CONSOLE_EVENTS`, `TRACEZERO_VERIFY_MAX_NETWORK_EVENTS` | `500` | verify CLI | Per-journey caps on console and network events kept in `npm run verify` reports (0–5000). |
-| `DEMO_APP_URL` | `http://localhost:3001` | tooling/scripts | Sample store URL. |
-| `TRACEZERO_ENABLE_DEMO_LOGIN` | `true` | web | Enables `POST /api/auth/demo-login` for the seeded demo account. Disable in production if not wanted. |
-| `TRACEZERO_NO_SANDBOX` | unset | worker (containers) | Adds `--no-sandbox` to Chromium (used by the worker Dockerfile). |
-| `TRACEZERO_DISABLE_GPU` | unset | worker | GPU is disabled by default; set to `false` to keep it. |
-
-### Database migration and seed
-
-```bash
-npm run db:migrate    # prisma migrate dev (creates/applies migrations)
-npm run db:deploy     # prisma migrate deploy (CI/production)
-npm run db:seed       # demo user, demo project, demo settings, 7 journeys
-npm run db:reset      # prisma migrate reset --force (destructive)
-```
-
-The seed creates the user `demo@tracezero.dev` (password `tracezero-demo`), the demo project **Fieldwork Supply (Demo Store)** at `http://localhost:3001` with its execution settings, and the 7 example journeys (intentional failures are marked with `isIntentionalFailure`).
 
 ## Creating and running a journey
 
@@ -356,12 +357,12 @@ npm run build        # production builds of demo store and web dashboard
 | `npm test` | Passed — 60 tests in 8 files (unit, integration, real Chromium) |
 | HTTP smoke test against production web server + worker + demo store | 79/79 checks passed (auth, projects, validation, execution, reports, evidence, failure, baselines, compare, cancel, cross-user 404s, malformed payloads, pages) |
 | Standalone CLI (`npm run verify`) on 7 example journeys | 5 passed, 2 failed for the intended reasons |
-| GitHub Actions workflows | CI passed on `38d60e0` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50728539696)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)) |
-| Deployment (Vercel / container host) | Configuration prepared; **not deployed** |
+| GitHub Actions workflows | CI passed on `38d60e0` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50728539696)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)); landing page deploy last passed on `09aea01` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50060633357)) |
+| Deployment (Vercel / container host) | Full-stack product: configuration prepared, **not deployed**. Static landing page is live on GitHub Pages. |
 
 ## GitHub Actions
 
-Two workflows exist in `.github/workflows/`:
+Three workflows exist in `.github/workflows/`:
 
 ### `ci.yml`
 
@@ -386,6 +387,10 @@ jobs:
 - **Interpreting failures:** open `summary.json` for status, error summary, passed/failed/skipped step counts and report paths; open the HTML report for the failed step, expected vs actual values, events and evidence links; the job fails when any selected journey does not pass.
 - **Enabling:** CI runs automatically on pushes to `main` and pull requests (latest success on `38d60e0`); browser verification is manual or reusable (last success on `adaa0b3`). No secrets are required.
 
+### `pages.yml`
+
+Publishes the static landing page in `site/` to GitHub Pages on pushes to `main` that touch `site/**` or the workflow file, and on manual runs.
+
 ## Deployment
 
 The architecture separates three pieces; Vercel cannot host a persistent Playwright worker:
@@ -394,7 +399,7 @@ The architecture separates three pieces; Vercel cannot host a persistent Playwri
 - **Worker (`apps/worker`)** → any Node.js container host; `apps/worker/Dockerfile` builds a Debian image with Chromium and its OS libraries.
 - **Database + evidence** → managed PostgreSQL (switch the Prisma provider from `sqlite` to `postgresql`, run migrations) and S3-compatible object storage (`EVIDENCE_STORAGE=s3`).
 
-The full diagram, required environment variables per component and step-by-step instructions are in [docs/deployment.md](docs/deployment.md). No public deployment was performed from this workspace, and no cloud credentials are configured.
+The full diagram, required environment variables per component and step-by-step instructions are in [docs/deployment.md](docs/deployment.md). No full-stack public deployment was performed from this workspace, and no cloud credentials are configured. The static landing page in `site/` is published separately by `.github/workflows/pages.yml`.
 
 ## Security considerations
 
@@ -414,7 +419,7 @@ Threat model, residual risks and non-goals: [SECURITY.md](SECURITY.md) and [docs
 See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the maintained list. Highlights:
 
 - SQLite is the active Prisma provider; PostgreSQL support is documented but the provider switch and its migrations have not been exercised here.
-- No public deployment; Vercel and container configurations are prepared but unverified on the real services.
+- No public deployment of the full-stack product; Vercel and container configurations are prepared but unverified on the real services. Only the static landing page in `site/` is hosted, on GitHub Pages.
 - SQLite writes are serialised; the queue is database-backed and intended for modest concurrency. No rate limiting on auth endpoints. No password reset, email verification or profile editing.
 - Visual comparison is exact pixel comparison after optional masking; dynamic content needs masks. Only Chromium is supported.
 - Single-user ownership model; no teams, roles or sharing. Baselines have no UI to re-activate an older inactive baseline (re-approve a screenshot instead).
