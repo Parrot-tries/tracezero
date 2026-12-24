@@ -360,7 +360,7 @@ npm run build        # production builds of demo store and web dashboard
 | `npm test` | Passed — 84 tests in 11 files (unit, integration, real Chromium) |
 | HTTP smoke test against production web server + worker + demo store | 79/79 checks passed (auth, projects, validation, execution, reports, evidence, failure, baselines, compare, cancel, cross-user 404s, malformed payloads, pages) |
 | Standalone CLI (`npm run verify`) on 7 example journeys | 5 passed, 2 failed for the intended reasons |
-| GitHub Actions workflows | CI passed on `38d60e0` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50728539696)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)); landing page deploy last passed on `09aea01` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/50060633357)) |
+| GitHub Actions workflows | CI passed on `045c93a` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/51623236651)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)); landing page deploy passed on `045c93a` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/51623236548)) |
 | Deployment (Vercel / container host) | Full-stack product: configuration prepared, **not deployed**. Static landing page is live on GitHub Pages. |
 
 ## GitHub Actions
