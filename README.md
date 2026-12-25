@@ -38,6 +38,19 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 - **Portfolio case study:** <https://parrot-tries.github.io/#project-tracezero>
 - **Commercial support:** [COMMERCIAL.md](COMMERCIAL.md)
 
+### At a glance
+
+| | |
+| --- | --- |
+| What it is | Evidence-first browser journey verification: dashboard, REST API, execution worker and standalone CLI verifier |
+| Engine | Playwright 1.66 driving real Chromium in a fresh browser context per execution |
+| Journey format | Versioned JSON schema v1 with 15 actions, strict per-action validation and an origin allowlist |
+| Stack | Next.js 15.5 (App Router), React 19, TypeScript 5.9 strict, Tailwind CSS 4, Prisma 6, Zod 4 |
+| Storage | SQLite locally through Prisma; evidence on the local filesystem or S3-compatible object storage |
+| Verification | 84 tests in 11 files including real Chromium runs; 5 passing and 2 intentional-failure example journeys |
+| Status | Local product verified; static landing page live on GitHub Pages; full-stack deployment prepared but not deployed |
+| License | MIT |
+
 ---
 
 ## Contents
