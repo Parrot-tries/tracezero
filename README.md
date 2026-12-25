@@ -32,13 +32,11 @@ All screenshots in `docs/screenshots/` were captured with Playwright from the ru
 
 ![Fieldwork Supply demo store product page for the Signal Mechanical Keyboard](docs/screenshots/03-demo-store.jpg)
 
-### Live site
+### Links
 
-**Landing page (live):** <https://parrot-tries.github.io/tracezero/> — the static page in `site/`, published with GitHub Pages by `.github/workflows/pages.yml`.
-
-**Landing page (source):** `site/index.html` and `site/assets/`.
-
-**Portfolio case study:** <https://parrot-tries.github.io/#project-tracezero>
+- **Live landing page:** <https://parrot-tries.github.io/tracezero/> (static page in `site/`, published by `.github/workflows/pages.yml`)
+- **Portfolio case study:** <https://parrot-tries.github.io/#project-tracezero>
+- **Commercial support:** [COMMERCIAL.md](COMMERCIAL.md)
 
 ---
 
@@ -360,7 +358,7 @@ npm run build        # production builds of demo store and web dashboard
 | `npm test` | Passed — 84 tests in 11 files (unit, integration, real Chromium) |
 | HTTP smoke test against production web server + worker + demo store | 79/79 checks passed (auth, projects, validation, execution, reports, evidence, failure, baselines, compare, cancel, cross-user 404s, malformed payloads, pages) |
 | Standalone CLI (`npm run verify`) on 7 example journeys | 5 passed, 2 failed for the intended reasons |
-| GitHub Actions workflows | CI passed on `045c93a` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/51623236651)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)); landing page deploy passed on `045c93a` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/51623236548)) |
+| GitHub Actions workflows | CI passed on `aa7e647` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/51626236769)); landing page deploy passed on `aa7e647` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/51626236787)); browser verification last passed on `adaa0b3` ([run](https://github.com/Parrot-tries/tracezero/actions/runs/49972347216)) |
 | Deployment (Vercel / container host) | Full-stack product: configuration prepared, **not deployed**. Static landing page is live on GitHub Pages. |
 
 ## GitHub Actions
@@ -388,7 +386,7 @@ jobs:
 - **Choosing journeys:** `journeys` is a comma-separated list of journey files. The default is the five passing demo journeys. Including `examples/journeys/expected-fail-*.json` makes the job fail on purpose and shows the failing step and screenshot in the artifacts.
 - **Artifacts:** `verify-artifacts/summary.json`, JSON and printable HTML reports under `reports/`, PNG screenshots under `evidence/`, plus `demo-server.log`. Downloaded as the `tracezero-verification-artifacts` artifact (retained 14 days).
 - **Interpreting failures:** open `summary.json` for status, error summary, passed/failed/skipped step counts and report paths; open the HTML report for the failed step, expected vs actual values, events and evidence links; the job fails when any selected journey does not pass.
-- **Enabling:** CI runs automatically on pushes to `main` and pull requests (latest success on `38d60e0`); browser verification is manual or reusable (last success on `adaa0b3`). No secrets are required.
+- **Enabling:** CI runs automatically on pushes to `main` and pull requests (verified on `aa7e647`, [run 51626236769](https://github.com/Parrot-tries/tracezero/actions/runs/51626236769)); browser verification is manual or reusable (last success on `adaa0b3`). No secrets are required.
 
 ### `pages.yml`
 
